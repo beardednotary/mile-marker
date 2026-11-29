@@ -247,6 +247,16 @@ repo root. The app's footer links to the privacy page.
 
 ---
 
+### Pricing and availability (set 2026-11-28, Ray)
+
+- App price: **free** ($0.00, base country United States). The money is the in-app unlock.
+- Availability: **174 countries or regions**, everywhere except **China mainland** (Apple now asks
+  for a security assessment and an AI-generated-content declaration there). Hong Kong, Macau and
+  Taiwan are included.
+- App Privacy answers **published** 2026-11-28.
+
+---
+
 ## 7. Questionnaires
 
 ### Age rating
