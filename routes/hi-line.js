@@ -236,8 +236,8 @@ const HI_LINE = {
       "This run is over."
     ],
     choices: [
-      { text: "Try the route again", sub: "Same traveler. New run.", type: "safe", action: "retrySame" },
-      { text: "Choose a different traveler", sub: "Back to character select.", type: "neutral", action: "newTraveler" }
+      { text: "Try this road again", sub: "Same driver, from the start.", type: "safe", action: "retrySame" },
+      { text: "Pick a different driver", sub: "Same road, someone else behind the wheel.", type: "neutral", action: "newTraveler" }
     ]
   },
 

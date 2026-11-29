@@ -2,7 +2,7 @@
   "appId": "com.dahvio.milemarker",
   "appName": "Mile Marker",
   "webDir": "www",
-  "backgroundColor": "#e8e4da",
+  "backgroundColor": "#f2f2f2",
   "ios": {
     "contentInset": "never"
   },
@@ -13,7 +13,7 @@
     "SplashScreen": {
       "launchAutoHide": false,
       "launchFadeOutDuration": 200,
-      "backgroundColor": "#e8e4da",
+      "backgroundColor": "#f2f2f2",
       "showSpinner": false
     }
   }

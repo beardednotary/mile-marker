@@ -17,7 +17,7 @@ const sharp = require('sharp');
 const OUT = path.join(__dirname, '..', 'assets');
 fs.mkdirSync(OUT, { recursive: true });
 
-const GREEN = '#006747', WHITE = '#ffffff', GROUND = '#e8e4da', NIGHT = '#070707';
+const GREEN = '#006747', WHITE = '#ffffff', GROUND = '#f2f2f2', NIGHT = '#070707';
 
 // The legend, in a box w wide, centred on cx, starting at y. Returns SVG.
 function legend(cx, y, w) {
