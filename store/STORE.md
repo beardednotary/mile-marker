@@ -258,15 +258,22 @@ Answer from what is actually in the text:
 | Alcohol, tobacco or drug use or references | Infrequent / mild (bars, a lot of cigarettes) |
 | Mature or suggestive themes | Infrequent / mild (being stranded; a death is implied on one road) |
 | Horror or fear themes | Infrequent / mild |
-| Violence (any kind) | None |
+| Cartoon, realistic or graphic violence | None |
+| Guns or other weapons | Infrequent (a rifle case on Route 1, a bullet-holed sign, the Bear Paw battlefield on Route 4) |
 | Sexual content, nudity | None |
 | Gambling, simulated gambling | None. "Dice roll" is a mechanic, not a wager |
 | Contests, unrestricted web access, user-generated content, chat | None |
+| Medical, health or wellness | None |
+
+**Entered in App Store Connect 2026-11-28. Result: 13+** (12+ in Brazil and Vietnam under their own systems). Korea shows "Add RCN", a local rating number that only some games need; not added.
 
 ### App Privacy (Apple) / Data safety (Google)
 
-- **Purchases → Purchase history**: collected, **not linked to identity**, not used for
-  tracking, purpose App Functionality. (This is RevenueCat.)
+- **Purchases → Purchase history**: collected, **linked to the user's identity**, not used for
+  tracking, purpose App Functionality. (This is RevenueCat.) Entered in App Store Connect
+  2026-11-28, not yet published (needs the privacy policy URL). It is "linked" because RevenueCat
+  ties purchases to an install ID and the App Store transaction, and Apple counts anything tied to
+  a device or account as linked.
 - Everything else: not collected. No analytics, no ads, no account.
 - Google's form also asks: data encrypted in transit — yes. Deletion request mechanism —
   not applicable, nothing is held.
@@ -280,25 +287,21 @@ No custom encryption. Already declared in `Info.plist`.
 ## 8. Review notes (paste into App Store Connect)
 
 ```
-Mile Marker is a text-based adventure. No account or login is needed.
+Mile Marker is a text adventure. No account or login is needed.
 
-IN-APP PURCHASES
-One non-consumable purchase, $2.99, that opens all four roads.
-- Route 1 is free to mile 300. To reach the paywall quickly: tap Route 1, choose any
-  traveler, tap "Hit the road", and keep choosing the first option. It appears after
-  roughly 8 choices, at Kingman.
-- Routes 2 and 3 say UNLOCK on the first screen. Tapping either, or the blue
-  "Unlock all four roads" card, opens the same purchase.
-- "Restore purchases" is at the bottom of the first screen and on the paywall.
+IN-APP PURCHASE
+One non-consumable purchase ($2.99) unlocks all four roads.
+- Quickest way to test it: on the first screen, tap the blue "Unlock all four roads" card, or tap Route 2 or Route 3 (both marked UNLOCK). All of them open the same purchase.
+- Route 1 is free for its first 300 miles and then offers the same purchase. Getting there means playing the first part of the road, so the first screen is the faster way to test.
+- "Restore purchases" is at the bottom of the first screen, and on the Route 1 paywall.
 
 ROUTE 4
-Route 4 (The Hi-Line) is intentionally closed until the player has finished two other
-routes, because its story refers to them. To open it without playing: tap the green
-"MILE 0" sign at the top of the first screen seven times. The gate lifts until the app
-is closed. This bypasses the story lock only; the purchase is still required.
+Route 4 (The Hi-Line) stays closed until the player has finished two other roads, because its story refers back to them. To open it without playing: tap the green "MILE 0" sign at the top of the first screen seven times. It stays open until the app is closed. This skips the story requirement only; the purchase is still needed.
 
-The app works offline. It makes no network requests other than to the App Store.
+The app works offline. Its only network requests are for the purchase: the App Store, and RevenueCat, which confirms what the player owns.
 ```
+
+(Rewritten 2026-11-28. The old notes told the reviewer to keep choosing the first option to reach Kingman; the simulator says that strands you almost every time.)
 
 ---
 
