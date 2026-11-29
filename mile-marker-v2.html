@@ -2468,6 +2468,21 @@ const SAVE_KEY = 'mm_save';
 // before the first screen, because iOS is allowed to clear a web view's storage.
 const STORE_KEYS = ['mm_save', 'mm_record', 'mm_memory', 'mm_keepsakes', 'mm_last_car', 'mm_owned'];
 function nativeBridge() { return (typeof window !== 'undefined' && window.MMNative) || null; }
+// In the app only #scene and #main-screen scroll. If anything moves the page or the shell, put it back.
+(function pinShell() {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || typeof window.addEventListener !== 'function' || typeof document.addEventListener !== 'function') return;
+  const pin = () => {
+    if (!document.documentElement.classList.contains('app')) return;
+    if (window.scrollX || window.scrollY) window.scrollTo(0, 0);
+    for (const id of ['app', 'game-screen']) {
+      const el = document.getElementById(id);
+      if (el && (el.scrollTop || el.scrollLeft)) { el.scrollTop = 0; el.scrollLeft = 0; }
+    }
+  };
+  window.addEventListener('scroll', pin, { passive: true });
+  window.addEventListener('resize', pin);
+  document.addEventListener('scroll', e => { const t = e.target; if (t && (t.id === 'app' || t.id === 'game-screen')) pin(); }, { capture: true, passive: true });
+})();
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
   set(k, v) {
@@ -3103,7 +3118,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-11-29.2';
+const BUILD = '2026-11-29.3';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3407,7 +3422,10 @@ function stayHere(texts) {
   clearTimeouts();
   state.animating = true;
   let wait = 320, hr = null;
-  const toRule = () => { try { if (hr) hr.scrollIntoView({ block: 'start', behavior: motionReduced() ? 'auto' : 'smooth' }); } catch (e) {} };
+  const toRule = () => { try {
+    const sc = document.getElementById('scene');
+    if (hr && sc) sc.scrollTo({ top: Math.max(0, sc.scrollTop + hr.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12), behavior: motionReduced() ? 'auto' : 'smooth' });
+  } catch (e) {} };
   if (texts && texts.length) {
     hr = document.createElement('div');
     hr.style.cssText = 'border-top:2px solid rgba(128,128,128,0.35);margin:12px 0;scroll-margin-top:110px;';
