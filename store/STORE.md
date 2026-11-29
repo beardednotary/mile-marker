@@ -186,35 +186,39 @@ choose,path,survival,fiction,interactive,choices,route,roguelike,novel,gamebook,
 ### Promotional text (170 max — editable without review)
 
 ```
-Four roads across America. One tank of gas, one wallet, and whoever you decided to be when you left. Every stop is a choice. Not all of them have a pump.
+Four real American highways, a car that's low on gas, and people at every stop who want something from you. See how far you get before the tank runs dry.
 ```
+
+(153 characters. Rewritten 2026-11-28 in the plainer voice; the old one was a run of three-beat lines.)
 
 ### Description
 
 ```
-Mile Marker is a road trip you read.
+Mile Marker is a text adventure about driving across America with not quite enough gas or money.
 
-Pick a road. Pick who is driving. Then it is you, a tank of gas, whatever is in your wallet, and a few hundred miles of two-lane with someone at every stop who wants something or knows something.
+You pick a road and pick who's driving. From there it's you, whatever's in the tank and your wallet, and a few hundred miles of highway with people at every stop who want something from you or know something you don't.
 
-There is no map and no combat. There are four numbers: Tank, Wallet, Nerve and Gut. Every choice moves them. Some choices are safe. Some cost money. Some are a roll of the dice, and the game tells you which before you make them. Run dry in the wrong place and that run is over. The next one starts knowing where the pumps are.
+There's no map and no fighting. You keep an eye on four things: Tank, Wallet, Nerve and Gut. Every choice changes at least one of them. Some choices are safe, some cost money, and some come down to luck, and the game always tells you which before you choose. Run out of gas in the wrong place and that run is over. The next one starts with you knowing where the pumps are.
 
-FOUR ROADS
-• Southwest Desert Run. Barstow to Albuquerque on what is left of Route 66. Free to mile 300.
-• Deep South Backroads. Memphis to Mobile down Highway 61, through the Delta, in August.
-• Pacific Coast Run. Astoria to San Francisco on US 101, where every beautiful detour costs gas.
-• The Hi-Line. Fargo west on US 2 in January. It opens after you have finished two of the others, because it remembers what you brought back.
+THE FOUR ROADS
+• Southwest Desert Run: Barstow to Albuquerque, through what's left of Route 66. The first 300 miles are free.
+• Deep South Backroads: Memphis to Mobile, down Highway 61 and through the Delta in August.
+• Pacific Coast Run: Astoria to San Francisco on US 101, where every scenic detour costs you gas.
+• The Hi-Line: Fargo west on US 2 in January. It opens once you've finished two of the other roads, because it remembers what you brought back from them.
 
-THREE WAYS TO TRAVEL
-The Drifter reads people. The Planner has a full tank and a gas card. The Broke Kid has neither, and gets by anyway. The same stop is a different stop for each of them.
+THREE DRIVERS
+The Drifter is good with people. The Planner has a full tank and a gas card. The Broke Kid has neither and gets by anyway. The same stop plays out differently for each of them.
 
-WHAT YOU KEEP
-You cannot buy your way out of a bad run. What you can do is arrive, and every road gives you one thing to bring home if you earn it. The last road knows what is in your car.
+WHAT YOU BRING HOME
+You can't buy your way out of a bad run. But finish a road and you might bring something back from it, and the last road knows what's in your car.
 
-HOW IT SELLS
-The first 300 miles are free. One purchase opens all four roads. No subscription. No ads. No timers, energy, or coins. Works with no signal, which is the kind of place it is about.
+PRICE
+The first 300 miles are free. One purchase opens all four roads. No subscription, no ads, no energy timers. It works offline, which helps, given where it's set.
 
-The roads are real. The distances are measured. The stranger in the El Camino is not on any map.
+And keep an eye out for the El Camino.
 ```
+
+(1729 of 4,000 characters. Rewritten 2026-11-28: plainer, no slogan lines, says "all four roads".)
 
 ### What's New (1.0)
 
@@ -224,7 +228,7 @@ The first four roads.
 
 ### Google Play
 
-- **Short description** (80 max): `A road trip you read. Four American highways, one tank of gas, every stop a choice.`
+- **Short description** (80 max): `A text adventure across four American highways, on not quite enough gas.`
 - **Full description**: the description above.
 - **Category**: Games → Adventure. Tags: Interactive story, Text-based, Offline.
 
