@@ -241,8 +241,9 @@ Primary **Games → Role Playing** (per the spec's ASO research). Secondary **Ga
 - Privacy: `https://dahvio.com/mile-marker-privacy`
 - Support: `https://dahvio.com/mile-marker-support`
 
-Both pages are drafted in `store/site/`. Read them, then copy the two files into the dahvio
-repo root and push. The app's footer links to the privacy page.
+Both pages are live on dahvio.com (published 2026-11-28, dahvio 3b6cd24) and entered in App Store
+Connect. Sources are in `store/site/`; to change them, edit there and copy the files to the dahvio
+repo root. The app's footer links to the privacy page.
 
 ---
 
