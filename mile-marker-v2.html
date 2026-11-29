@@ -220,9 +220,9 @@ body[data-lit="off"] .radio-am { visibility: hidden; }
 .rt-card.locked .rt-shield { background: #111; color: #fff; }
 .rt-card.locked .rt-state { background: #111; color: #fff; }
 .rt-card.locked .rt-rec { border-top-color: rgba(0,0,0,0.15); }
-.rt-card.bundle { background: var(--blue); display: flex; align-items: center; gap: 10px; }
-.rt-card.bundle b { font-size: 16px; font-weight: 800; }
-.rt-card.bundle span { margin-left: auto; font-size: 16px; font-weight: 800; }
+.rt-card.bundle { background: transparent; color: var(--text); border: 1px solid var(--rule); box-shadow: none; display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 4px; padding: 8px 12px; }
+.rt-card.bundle b { font-size: 13px; font-weight: 700; }
+.rt-card.bundle span { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--muted); }
 .rt-card.busy { opacity: 0.6; pointer-events: none; }
 .rt-glove { background: var(--brown); color: var(--sign-text); border: 3px solid var(--sign-border); border-radius: 8px; box-shadow: var(--sign-shadow); padding: 9px 12px 8px; margin: 14px 0 0; }
 .rt-glove h4 { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.85; margin-bottom: 5px; }
@@ -3103,7 +3103,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-11-29.1';
+const BUILD = '2026-11-29.2';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
