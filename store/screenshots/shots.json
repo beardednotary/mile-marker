@@ -1,29 +1,164 @@
 {
-  "_": "App Store screenshots. Edit a caption or swap a source image, then: node tools/make_store_shots.js. Output: store/screenshots/out/, 1290x2796 (the 6.9-inch size; Apple scales it for smaller phones). Order here is the order on the store; the first three show in search results.",
+  "_": "App Store screenshots, set 2. One idea per shot: a short headline on a road-sign panel, and a crop of the one thing worth seeing, enlarged. Crops are in the source image's pixels (x, y, w, h; sources are 1290x2796). Edit, then: node tools/make_store_shots.js. Output: store/screenshots/out/, 1290x2796.",
   "shots": [
     {
-      "source": "roads-13242.jpg",
-      "caption": "Four real American highways. Pick one."
+      "headline": "Cross America on not quite enough gas.",
+      "bg": "#26282a",
+      "panel": "#006747",
+      "ink": "#ffffff",
+      "rim": "#ffffff",
+      "frame": "#ffffff",
+      "crops": [
+        {
+          "source": "roads-13242.jpg",
+          "x": 43,
+          "y": 236,
+          "w": 1204,
+          "h": 1800
+        }
+      ]
     },
     {
-      "source": "IMG_8642.png",
-      "caption": "Every stop has somebody who wants something from you."
+      "headline": "Every choice costs you something.",
+      "bg": "#f7c600",
+      "panel": "#111111",
+      "ink": "#f7c600",
+      "rim": "#f7c600",
+      "frame": "#111111",
+      "crops": [
+        {
+          "source": "IMG_8637.png",
+          "x": 43,
+          "y": 476,
+          "w": 1204,
+          "h": 254
+        },
+        {
+          "source": "IMG_8637.png",
+          "x": 43,
+          "y": 2010,
+          "w": 1204,
+          "h": 670
+        }
+      ]
     },
     {
-      "source": "IMG_8637.png",
-      "caption": "You see what a choice costs before you make it."
+      "headline": "Strangers want things from you.",
+      "bg": "#603913",
+      "panel": "#3f240b",
+      "ink": "#ffffff",
+      "rim": "#ffffff",
+      "frame": "#ffffff",
+      "crops": [
+        {
+          "source": "IMG_8642.png",
+          "x": 43,
+          "y": 476,
+          "w": 1204,
+          "h": 254
+        },
+        {
+          "source": "IMG_8642.png",
+          "x": 43,
+          "y": 1440,
+          "w": 1204,
+          "h": 1085
+        }
+      ]
     },
     {
-      "source": "IMG_8640.png",
-      "caption": "Old Route 66 after dark, with the tank at 1%."
+      "headline": "Run dry out here and it's over.",
+      "bg": "#050505",
+      "panel": "#006747",
+      "ink": "#ffffff",
+      "rim": "#ffffff",
+      "frame": "#3a3a3a",
+      "glow": true,
+      "crops": [
+        {
+          "source": "IMG_8640.png",
+          "x": 43,
+          "y": 206,
+          "w": 1204,
+          "h": 524
+        },
+        {
+          "source": "IMG_8640.png",
+          "x": 195,
+          "y": 905,
+          "w": 900,
+          "h": 400
+        },
+        {
+          "source": "IMG_8640.png",
+          "x": 195,
+          "y": 1848,
+          "w": 900,
+          "h": 400
+        }
+      ]
     },
     {
-      "source": "IMG_8641.png",
-      "caption": "Down Highway 61 through the Delta, in August."
+      "headline": "Memphis to Mobile, through the Delta.",
+      "bg": "#003f87",
+      "panel": "#002a5c",
+      "ink": "#ffffff",
+      "rim": "#ffffff",
+      "frame": "#ffffff",
+      "crops": [
+        {
+          "source": "IMG_8641.png",
+          "x": 215,
+          "y": 1128,
+          "w": 860,
+          "h": 450
+        },
+        {
+          "source": "IMG_8641.png",
+          "x": 215,
+          "y": 1733,
+          "w": 860,
+          "h": 450
+        }
+      ]
     },
     {
-      "source": "IMG_8646.png",
-      "caption": "Make it to the end and you might bring something home."
+      "headline": "Make it, and bring something home.",
+      "bg": "#006747",
+      "panel": "#603913",
+      "ink": "#ffffff",
+      "rim": "#ffffff",
+      "frame": "#ffffff",
+      "crops": [
+        {
+          "source": "IMG_8646.png",
+          "x": 43,
+          "y": 795,
+          "w": 1204,
+          "h": 440
+        },
+        {
+          "source": "IMG_8646.png",
+          "x": 43,
+          "y": 2545,
+          "w": 1204,
+          "h": 150
+        },
+        {
+          "source": "roads-13242.jpg",
+          "x": 43,
+          "y": 838,
+          "w": 1204,
+          "h": 384
+        },
+        {
+          "source": "roads-13242.jpg",
+          "x": 43,
+          "y": 2072,
+          "w": 1204,
+          "h": 182
+        }
+      ]
     }
   ]
 }
