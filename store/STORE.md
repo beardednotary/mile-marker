@@ -80,9 +80,10 @@ Description for the purchase sheet (Apple's limit is 55 characters):
 **Created in App Store Connect 2026-11-28** (Apple ID 6840513476): non-consumable,
 reference and display name "All Four Roads", description "All four roads, start to finish. One
 time.", US $2.99 base price with Apple's matching prices elsewhere, 174 countries (not China
-mainland). Family Sharing is off (once turned on it cannot be turned off). Still missing: the
-review screenshot, which needs a build with the RevenueCat key (without it the app is the beta and
-never shows the paywall). The first purchase has to be submitted together with app version 1.0.
+mainland). 2026-11-29: Ray turned Family Sharing on (permanent) and uploaded the review
+screenshot (the Kingman paywall, 1290x2796). Availability had not saved the first time; it is
+saved now. A sandbox purchase on TestFlight 1.0 (6) went through and Route 1 carried on past
+Kingman. The first purchase has to be submitted together with app version 1.0.
 
 ### RevenueCat
 
