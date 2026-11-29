@@ -39,14 +39,15 @@ does today: every road open, the Route 1 paywall a pass-through.
 
 ## 2. How the store works in the game
 
-**One purchase, $2.99, opens every road.** (Decided by Ray 2026-11-24; replaces $2.99 per
+**One purchase, $2.99, opens all four roads.** Roads added later may be sold separately, at
+$0.99–$1.99 (Ray, 2026-11-28), so nothing promises "every road". (Decided by Ray 2026-11-24; replaces $2.99 per
 road and $7.99 for all four.)
 
 - **Route 1** is free to mile 300 (Kingman). The paywall there is the only one in the game.
   It offers the unlock, plus Restore.
 - **Routes 2, 3, 4** say UNLOCK on the first screen until it is bought. Tapping any of them
   opens the same purchase, and a successful one goes straight to that road.
-- **Unlock every road** is a blue card under the four routes, until it is bought.
+- **Unlock all four roads** is a blue card under the four routes, until it is bought.
 - **Restore purchases** is in the footer of the first screen and on the paywall.
 - **Route 4 is closed until two other roads have been finished**, whether or not the game
   has been bought. That is a story lock, not a price lock: the Hi-Line reads what you brought
@@ -71,7 +72,7 @@ One product, in **both** stores. One-time, non-consumable. (Play calls it a "one
 
 | Product ID | Name shown | Price |
 |---|---|---|
-| `com.dahvio.milemarker.allroutes` | Every Road | $2.99 |
+| `com.dahvio.milemarker.allroutes` | All Four Roads | $2.99 |
 
 Description for the purchase sheet (Apple's limit is 55 characters):
 `All four roads, start to finish. One time.`
@@ -278,12 +279,12 @@ No custom encryption. Already declared in `Info.plist`.
 Mile Marker is a text-based adventure. No account or login is needed.
 
 IN-APP PURCHASES
-One non-consumable purchase, $2.99, that opens every road.
+One non-consumable purchase, $2.99, that opens all four roads.
 - Route 1 is free to mile 300. To reach the paywall quickly: tap Route 1, choose any
   traveler, tap "Hit the road", and keep choosing the first option. It appears after
   roughly 8 choices, at Kingman.
 - Routes 2 and 3 say UNLOCK on the first screen. Tapping either, or the blue
-  "Unlock every road" card, opens the same purchase.
+  "Unlock all four roads" card, opens the same purchase.
 - "Restore purchases" is at the bottom of the first screen and on the paywall.
 
 ROUTE 4

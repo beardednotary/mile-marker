@@ -2476,7 +2476,9 @@ const store = {
 // ═══════════════════════════════════════════════════════════════════════════
 // THE SHOP
 //
-// One purchase, $2.99, opens every road. Route 1 is free to Kingman; the paywall there is
+// One purchase, $2.99, opens the four roads. Roads added later may be sold separately
+// (Ray, 2026-11-28: $0.99-$1.99 each), so the copy says "all four", never "every road".
+// Route 1 is free to Kingman; the paywall there is
 // the only one in the game. No subscription, no consumables, nothing that sells a way past
 // losing. In the app, window.MMNative talks to the store. With no bridge (a browser), or a
 // bridge with no store key (a test build), this is the beta: Routes 2-4 are open, and
@@ -3092,7 +3094,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-11-28.1';
+const BUILD = '2026-11-28.2';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3466,8 +3468,8 @@ function showPaywall(nextNode) {
       <div class="paywall-body">You've driven ${state.currentMile + (state.extra || 0)} miles.<br>The rest of the way to Albuquerque, and the other three roads, come with one purchase.</div>
       <div class="paywall-details">Pay once. No subscription, no ads.</div>
       <button class="paywall-btn" id="pw-one" onclick="buyAtPaywall('all', '${nextNode}')">
-        Unlock every road — ${SHOP.price()}
-        <span class="paywall-btn-sub">${SHOP.beta() ? "It's free during the beta. Keep driving." : 'All four roads, all the way.'}</span>
+        Unlock all four roads — ${SHOP.price()}
+        <span class="paywall-btn-sub">${SHOP.beta() ? "It's free during the beta. Keep driving." : 'The rest of this one, then the Delta, the coast and the Hi-Line.'}</span>
       </button>
       ${SHOP.beta() ? '' : `<button class="paywall-skip" onclick="restoreAtPaywall('${nextNode}')">Restore purchases</button>`}
       <button class="paywall-skip" onclick="location.reload()">Back to the roads</button>
@@ -3665,7 +3667,7 @@ function renderRoads(note) {
     </button>`;
   }).join('');
   const bundle = (!SHOP.beta() && !SHOP.ownsAll())
-    ? `<button class="rt-card bundle" id="rt-all" onclick="buyRoad('all')"><b>Unlock every road</b><span>${SHOP.price()}</span></button>` : '';
+    ? `<button class="rt-card bundle" id="rt-all" onclick="buyRoad('all')"><b>Unlock all four roads</b><span>${SHOP.price()}</span></button>` : '';
   const mem = getMemory(), kept = ROUTE_ORDER.filter(id => mem.routes[id] && mem.routes[id].kept).map(id => {
     const k = mem.routes[id].kept;
     return `<li><small>${ROUTES[id] ? ROUTES[id].label : id}</small><span>${k.label || KEPT_FALLBACK[k.id] || 'Something you kept'}</span></li>`;
