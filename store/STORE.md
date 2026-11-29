@@ -77,6 +77,13 @@ One product, in **both** stores. One-time, non-consumable. (Play calls it a "one
 Description for the purchase sheet (Apple's limit is 55 characters):
 `All four roads, start to finish. One time.`
 
+**Created in App Store Connect 2026-11-28** (Apple ID 6840513476): non-consumable,
+reference and display name "All Four Roads", description "All four roads, start to finish. One
+time.", US $2.99 base price with Apple's matching prices elsewhere, 174 countries (not China
+mainland). Family Sharing is off (once turned on it cannot be turned off). Still missing: the
+review screenshot, which needs a build with the RevenueCat key (without it the app is the beta and
+never shows the paywall). The first purchase has to be submitted together with app version 1.0.
+
 ### RevenueCat
 
 One project, two apps: iOS, bundle `com.dahvio.MileMarker` (capital Ms, as registered at Apple);
@@ -90,6 +97,12 @@ Android, package `com.dahvio.milemarker`.
    commit. The next Codemagic build sells the unlock; until then builds are the free beta.
 
 No offering or paywall template is needed. The app fetches the product by ID.
+
+**iOS done 2026-11-29.** Project "Mile Marker" (a4856145), app "Mile Marker (App Store)"
+(app01134025de). It reuses the account's existing keys, both shown as valid: in-app purchase key
+U4X769GM3N and App Store Connect API key FHL7C6QKGN (issuer f3f0baab-…, the same team as Mile
+Marker). The product was imported from App Store Connect and attached to `all_roads`. The iOS
+public key is in `app/store-config.json`. Android is not set up yet.
 
 ---
 
@@ -178,10 +191,32 @@ repeated "Text" from the name; Apple counts a word once across name, subtitle an
 From the research in the spec:
 
 ```
-choose,path,survival,fiction,interactive,choices,route,roguelike,novel,gamebook,offline
+choose,path,survival,narrative,interactive,choices,route,roguelike,novel,gamebook,offline,games,66
 ```
 
-(87 characters. "story" moved to the subtitle, so it is not repeated here.)
+(98 characters. Entered in App Store Connect 2026-11-28. Changed from the first version: "fiction"
+out ("interactive fiction" has almost no traffic); "narrative", "games" and "66" in. Applyra, US,
+2026-11-28: narrative games difficulty 26 / traffic 48, story games 52/43, adventure games 55/53,
+offline games 67/85, route 66 52/45. "66" works with "route" to make "route 66".)
+
+Note: App Store Connect shows the English subtitle as `Road Trip Adventure Story Game` (30), not
+the 25-character one above. If "Game" stays in the subtitle, "games" in this field is probably
+redundant (Apple usually matches simple plurals) and could go back to "fiction".
+
+### Spanish (Mexico) listing (added 2026-11-28)
+
+The US App Store also reads the Spanish (Mexico) listing, so it adds a second name, subtitle and
+keyword field. Words are in English on purpose: the game is English-only. This listing is only
+shown to people whose phone is set to Spanish.
+
+| Field | Text |
+|---|---|
+| Name | `Mile Marker: Narrative Game` (27) |
+| Subtitle | `Interactive Story & Choices` (27) |
+| Keywords | `text,adventure,rpg,cyoa,based,decision,branching,stories,indie,americana,desert,highway,fiction` (95) |
+| Promotional text, description, support URL | Same as English |
+
+Screenshots for Spanish (Mexico) fall back to the English ones.
 
 ### Promotional text (170 max — editable without review)
 
