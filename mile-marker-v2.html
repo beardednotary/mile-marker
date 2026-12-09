@@ -2508,10 +2508,13 @@ const store = {
 // Route 1's paywall lets you through.
 // ═══════════════════════════════════════════════════════════════════════════
 const PRODUCTS = { all: 'com.dahvio.milemarker.allroutes' };
+const APP_STORE_URL = 'https://apps.apple.com/app/id6838958997';
+function openAppStore() { try { window.open(APP_STORE_URL, '_blank', 'noopener'); } catch (e) { location.href = APP_STORE_URL; } }
 const OWNED_KEY = 'mm_owned';
 const SHOP = {
   prices: {},
-  beta() { const n = nativeBridge(); return !n || n.store === false; },
+  web() { return !nativeBridge(); },
+  beta() { const n = nativeBridge(); return !!n && n.store === false; },
   owned() { return store.get(OWNED_KEY) || {}; },
   // The unlock opens every road. Without it, Route 1 is free to Kingman and that is all.
   owns(routeId) {
@@ -2524,7 +2527,7 @@ const SHOP = {
   price() { return this.prices.all || '$2.99'; },
   // Ask the store what it costs here and whether this person already owns it.
   async refresh() {
-    if (this.beta()) return;
+    if (this.beta() || this.web()) return;
     const n = nativeBridge();
     try { const p = await n.prices(Object.values(PRODUCTS)); Object.keys(p || {}).forEach(id => { const k = this.keyFor(id); if (k) this.prices[k] = p[id]; }); } catch (e) {}
     try { const ids = await n.owned(); this.grant((ids || []).map(id => this.keyFor(id)).filter(Boolean)); } catch (e) {}
@@ -2532,6 +2535,7 @@ const SHOP = {
   // Whatever was tapped, there is only one thing to buy.
   async buy() {
     if (this.beta()) return true;                        // the beta: nothing to pay, nothing stored
+    if (this.web()) { openAppStore(); return false; }    // the web demo: buying happens in the app
     const n = nativeBridge();
     let ok = false;
     try { ok = await n.buy(PRODUCTS.all); } catch (e) { ok = false; }
@@ -2539,7 +2543,7 @@ const SHOP = {
     return ok;
   },
   async restore() {
-    if (this.beta()) return 0;
+    if (this.beta() || this.web()) return 0;
     const n = nativeBridge();
     try { const ids = await n.restore(); const keys = (ids || []).map(id => this.keyFor(id)).filter(Boolean); this.grant(keys); return keys.length; } catch (e) { return -1; }
   }
@@ -2559,6 +2563,9 @@ function loadSave() {
 function offerResume() {
   const s = loadSave(), slot = document.getElementById('rt-resume') || document.getElementById('resume-slot');
   if (!s || !slot) return;
+  // A save from the old free web beta: a paid road, or Route 1 past Kingman. Not resumable here.
+  if (s.route && s.route !== 'southwest' && !SHOP.owns(s.route)) return;
+  if ((s.route || 'southwest') === 'southwest' && s.paid && !SHOP.owns('southwest')) return;
   const arch = ARCHETYPES[s.archetype] || ARCHETYPES.drifter;
   const mile = (NODES[s.resumeAt] && NODES[s.resumeAt].mile != null) ? NODES[s.resumeAt].mile : (s.lastMile || 0);
   const road = (ROUTES[s.route] && ROUTES[s.route].label) || 'Route 1';
@@ -3118,7 +3125,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-11-29.3';
+const BUILD = '2026-12-09.1';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3492,7 +3499,14 @@ function showPaywall(nextNode) {
       <div class="paywall-miles">Mile ${state.currentMile}${(state.miles || R().miles) ? ' — ' + (state.heading || R().destination) + ' ' + ((state.miles || R().miles) - state.currentMile) : ''}</div>
       <div class="paywall-title">That's the free part.</div>
       <div class="paywall-divider"></div>
-      <div class="paywall-body">You've driven ${state.currentMile + (state.extra || 0)} miles.<br>The rest of the way to Albuquerque, and the other three roads, come with one purchase.</div>
+      ${SHOP.web() ? `<div class="paywall-body">You've driven ${state.currentMile + (state.extra || 0)} miles.<br>The rest of the way to Albuquerque, and the other three roads, are in the iPhone app.</div>
+      <div class="paywall-details">One purchase opens all four roads. No subscription, no ads.</div>
+      <a class="paywall-btn" id="pw-one" href="${APP_STORE_URL}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">
+        Get Mile Marker on the App Store
+        <span class="paywall-btn-sub">iPhone only for now.</span>
+      </a>
+      <button class="paywall-skip" onclick="location.reload()">Back to the roads</button>
+    </div>` : `<div class="paywall-body">You've driven ${state.currentMile + (state.extra || 0)} miles.<br>The rest of the way to Albuquerque, and the other three roads, come with one purchase.</div>
       <div class="paywall-details">Pay once. No subscription, no ads.</div>
       <button class="paywall-btn" id="pw-one" onclick="buyAtPaywall('all', '${nextNode}')">
         Unlock all four roads — ${SHOP.price()}
@@ -3501,7 +3515,7 @@ function showPaywall(nextNode) {
       ${SHOP.beta() ? '' : `<button class="paywall-skip" onclick="restoreAtPaywall('${nextNode}')">Restore purchases</button>`}
       <button class="paywall-skip" onclick="location.reload()">Back to the roads</button>
       <div class="rt-note" id="pw-note"></div>
-    </div>
+    </div>`}
   `;
 }
 
@@ -3660,7 +3674,7 @@ function routeState(id) {
   }
   if (SHOP.owns(id)) return { kind: 'open', text: 'Drive' };
   if (id === 'southwest') return { kind: 'open', text: 'Free to mile 300' };
-  return { kind: 'buy', text: 'Unlock' };
+  return { kind: 'buy', text: SHOP.web() ? 'App Store' : 'Unlock' };
 }
 const timesWord = n => n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times';
 // What you have done on a road, in one line. It counts; it does not grade.
@@ -3684,7 +3698,9 @@ function renderRoads(note) {
     </button>`;
   }).join('');
   const bundle = (!SHOP.beta() && !SHOP.ownsAll())
-    ? `<button class="rt-card bundle" id="rt-all" onclick="buyRoad('all')"><b>Unlock all four roads</b><span>${SHOP.price()}</span></button>` : '';
+    ? (SHOP.web()
+      ? `<a class="rt-card bundle" id="rt-all" href="${APP_STORE_URL}" target="_blank" rel="noopener" style="text-decoration:none"><b>All four roads are in the iPhone app</b><span>App Store</span></a>`
+      : `<button class="rt-card bundle" id="rt-all" onclick="buyRoad('all')"><b>Unlock all four roads</b><span>${SHOP.price()}</span></button>`) : '';
   const mem = getMemory(), kept = ROUTE_ORDER.filter(id => mem.routes[id] && mem.routes[id].kept).map(id => {
     const k = mem.routes[id].kept;
     return `<li><small>${ROUTES[id] ? ROUTES[id].label : id}</small><span>${k.label || KEPT_FALLBACK[k.id] || 'Something you kept'}</span></li>`;
@@ -3696,7 +3712,7 @@ function renderRoads(note) {
     ${kept ? `<div class="rt-glove"><h4>In the car</h4><ul>${kept}</ul></div>` : ''}
     <div class="rt-note" id="rt-note">${note || ''}</div>
     <div class="rt-foot">
-      ${SHOP.beta() ? '<span>Beta: everything is free while we test</span>' : '<button onclick="restoreRoads()">Restore purchases</button>'}
+      ${SHOP.web() ? `<a href="${APP_STORE_URL}" target="_blank" rel="noopener">Mile Marker on the App Store</a>` : SHOP.beta() ? '<span>Beta: everything is free while we test</span>' : '<button onclick="restoreRoads()">Restore purchases</button>'}
       <a href="https://dahvio.com/mile-marker-privacy" target="_blank" rel="noopener">Privacy</a>
       <span>build ${BUILD}</span>
     </div>`;
@@ -3729,6 +3745,7 @@ function pickRoute(id) {
 async function buyRoad(key) {
   const card = document.getElementById('rt-' + key);
   if (card) card.classList.add('busy');
+  if (SHOP.web()) { if (card) card.classList.remove('busy'); openAppStore(); return; }
   const ok = await SHOP.buy();
   if (ok && key !== 'all') { showTravellers(key); return; }
   renderRoads(ok ? 'All four roads are open.' : "You weren't charged.");
