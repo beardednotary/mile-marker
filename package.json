@@ -1,6 +1,6 @@
 {
   "name": "mile-marker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Mile Marker — a text road trip. The game is mile-marker-v2.html; this wraps it for the stores.",
   "scripts": {
@@ -15,6 +15,7 @@
     "apk": "npm run sync && cd android && gradlew.bat assembleDebug"
   },
   "dependencies": {
+    "@capacitor-community/in-app-review": "8.0.0",
     "@capacitor/android": "^8.6.2",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.2",

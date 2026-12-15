@@ -11,6 +11,10 @@
 //   the store  prices(ids) / owned() / buy(id) / restore()
 //              RevenueCat in front of StoreKit and Play Billing.
 //
+//   reviews    review()   asks the OS for its rating sheet. The OS decides whether it shows
+//                         (on iOS, at most three times a year), so this may do nothing.
+//              rate()     opens the store's write-a-review page, for the link on the roads screen.
+//
 // This file is bundled by tools/build_www.js into www/native-bridge.js and loaded before
 // the game's own script. In a browser it does nothing, and the game runs as the beta.
 
@@ -20,11 +24,17 @@ import { App } from '@capacitor/app';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { Purchases, PRODUCT_CATEGORY, PURCHASES_ERROR_CODE } from '@revenuecat/purchases-capacitor';
+import { InAppReview } from '@capacitor-community/in-app-review';
 import CONFIG from './store-config.json';
 
 // One product opens every road. In RevenueCat it is attached to one entitlement, all_roads.
 const ALL = 'com.dahvio.milemarker.allroutes';
 const ENTITLEMENT = 'all_roads';
+const APPLE_ID = '6838958997';
+const RATE_URL = {
+  ios: `itms-apps://apps.apple.com/app/id${APPLE_ID}?action=write-review`,
+  android: 'market://details?id=com.dahvio.milemarker'
+};
 
 if (Capacitor.isNativePlatform()) {
   const platform = Capacitor.getPlatform();           // 'ios' | 'android'
@@ -115,6 +125,10 @@ if (Capacitor.isNativePlatform()) {
       const { customerInfo } = await Purchases.restorePurchases();
       return ownedFrom(customerInfo);
     },
+
+    // ── reviews ──────────────────────────────────────────────────────────────
+    review() { return InAppReview.requestReview().catch(() => {}); },
+    rate() { const u = RATE_URL[platform]; if (u) window.location.href = u; },
 
     // The game calls this when its first screen is drawn.
     ready() {

@@ -171,6 +171,23 @@ A debug build is confirmed building and running from this machine (see the end o
 
 ---
 
+## 1.0.1 (2026-12-14)
+
+- **App:** after a purchase goes through, the game asks once for a rating (the iOS rating sheet;
+  Apple decides whether it shows). The roads screen footer has "Rate Mile Marker", which opens
+  the App Store review page. Plugin: @capacitor-community/in-app-review 8.0.0.
+- **Subtitle:** `Choose Your Own Adventure Game` (30)
+- **Keywords** (95): `narrative,gamebook,games,based,roguelike,branching,decisions,americana,route,66,story,road,trip`
+  (from Ray's Applyra pass: health 49 -> 52, targeting 35 -> 43; "offline games" and
+  "survival games" dropped.)
+- **Screenshots:** set 3, Ray's backgrounds with the sign headlines and real game screens
+  (`store/screenshots/shots.json`, out/01-06.png). Set 2 stays in shots-v2.json.
+- **What's New:**
+
+```
+You can now rate Mile Marker from the first screen. If you buy all four roads, the game also asks once whether you'd like to leave a rating.
+```
+
 ## 6. Listing copy
 
 ### Name and subtitle

@@ -1,30 +1,40 @@
 {
-  "_": "App Store screenshots, set 2. One idea per shot: a short headline on a road-sign panel, and a crop of the one thing worth seeing, enlarged. Crops are in the source image's pixels (x, y, w, h; sources are 1290x2796). Edit, then: node tools/make_store_shots.js. Output: store/screenshots/out/, 1290x2796.",
+  "_": "App Store screenshots, set 3 (1.0.1, 2026-12-14): Ray's backgrounds (store/screenshots/bg, upscaled from 852x1846), a headline on a road-sign panel, and crops of the real game placed in a box (the glass panels Ray drew, or open sky). Crops are in source pixels (sources are 1290x2796). box = [x, y, w, h] on the 1290x2796 canvas. Set 2 is in shots-v2.json. Edit, then: node tools/make_store_shots.js",
   "shots": [
     {
-      "headline": "Cross America on not quite enough gas.",
-      "bg": "#26282a",
+      "headline": "A text adventure across America.",
+      "bgImage": "01-driver.png",
       "panel": "#006747",
       "ink": "#ffffff",
       "rim": "#ffffff",
-      "frame": "#ffffff",
+      "box": [
+        100,
+        760,
+        1090,
+        880
+      ],
       "crops": [
         {
-          "source": "roads-13242.jpg",
-          "x": 43,
-          "y": 236,
-          "w": 1204,
-          "h": 1800
+          "source": "cap-sw_002.png",
+          "x": 40,
+          "y": 1545,
+          "w": 1210,
+          "h": 815
         }
       ]
     },
     {
       "headline": "Every choice costs you something.",
-      "bg": "#f7c600",
-      "panel": "#111111",
-      "ink": "#f7c600",
-      "rim": "#f7c600",
-      "frame": "#111111",
+      "bgImage": "02-station.png",
+      "panel": "#f7c600",
+      "ink": "#111111",
+      "rim": "#111111",
+      "box": [
+        90,
+        720,
+        1110,
+        980
+      ],
       "crops": [
         {
           "source": "IMG_8637.png",
@@ -44,43 +54,74 @@
     },
     {
       "headline": "Strangers want things from you.",
-      "bg": "#603913",
-      "panel": "#3f240b",
+      "bgImage": "03-diner.png",
+      "panel": "#003f87",
       "ink": "#ffffff",
       "rim": "#ffffff",
-      "frame": "#ffffff",
+      "box": [
+        90,
+        2060,
+        1110,
+        690
+      ],
       "crops": [
         {
-          "source": "IMG_8642.png",
-          "x": 43,
-          "y": 476,
-          "w": 1204,
-          "h": 254
+          "source": "cap-ds_005.png",
+          "x": 40,
+          "y": 1480,
+          "w": 1210,
+          "h": 170
         },
         {
-          "source": "IMG_8642.png",
+          "source": "cap-ds_005.png",
+          "x": 40,
+          "y": 1935,
+          "w": 1210,
+          "h": 575
+        }
+      ]
+    },
+    {
+      "headline": "Four real highways, three drivers.",
+      "bgImage": "04-map.png",
+      "panel": "#603913",
+      "ink": "#ffffff",
+      "rim": "#ffffff",
+      "box": [
+        90,
+        720,
+        1110,
+        1960
+      ],
+      "crops": [
+        {
+          "source": "roads-13242.jpg",
           "x": 43,
-          "y": 1440,
+          "y": 400,
           "w": 1204,
-          "h": 1085
+          "h": 1660
         }
       ]
     },
     {
       "headline": "Run dry out here and it's over.",
-      "bg": "#050505",
-      "panel": "#006747",
-      "ink": "#ffffff",
-      "rim": "#ffffff",
-      "frame": "#3a3a3a",
-      "glow": true,
+      "bgImage": "05-shoulder.png",
+      "panel": "#ffffff",
+      "ink": "#111111",
+      "rim": "#111111",
+      "box": [
+        80,
+        805,
+        1130,
+        805
+      ],
       "crops": [
         {
           "source": "IMG_8640.png",
           "x": 43,
-          "y": 206,
+          "y": 476,
           "w": 1204,
-          "h": 524
+          "h": 254
         },
         {
           "source": "IMG_8640.png",
@@ -88,47 +129,21 @@
           "y": 905,
           "w": 900,
           "h": 400
-        },
-        {
-          "source": "IMG_8640.png",
-          "x": 195,
-          "y": 1848,
-          "w": 900,
-          "h": 400
-        }
-      ]
-    },
-    {
-      "headline": "Memphis to Mobile, through the Delta.",
-      "bg": "#003f87",
-      "panel": "#002a5c",
-      "ink": "#ffffff",
-      "rim": "#ffffff",
-      "frame": "#ffffff",
-      "crops": [
-        {
-          "source": "IMG_8641.png",
-          "x": 215,
-          "y": 1128,
-          "w": 860,
-          "h": 450
-        },
-        {
-          "source": "IMG_8641.png",
-          "x": 215,
-          "y": 1733,
-          "w": 860,
-          "h": 450
         }
       ]
     },
     {
       "headline": "Make it, and bring something home.",
-      "bg": "#006747",
-      "panel": "#603913",
+      "bgImage": "06-dash.png",
+      "panel": "#006747",
       "ink": "#ffffff",
       "rim": "#ffffff",
-      "frame": "#ffffff",
+      "box": [
+        90,
+        720,
+        1110,
+        760
+      ],
       "crops": [
         {
           "source": "IMG_8646.png",
@@ -143,20 +158,6 @@
           "y": 2545,
           "w": 1204,
           "h": 150
-        },
-        {
-          "source": "roads-13242.jpg",
-          "x": 43,
-          "y": 838,
-          "w": 1204,
-          "h": 384
-        },
-        {
-          "source": "roads-13242.jpg",
-          "x": 43,
-          "y": 2072,
-          "w": 1204,
-          "h": 182
         }
       ]
     }
