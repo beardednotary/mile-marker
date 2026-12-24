@@ -50,13 +50,12 @@ const pages = {
   // game passing on both sides, cut off by the edges like signs going by a window.
   'mm-header-3840x1646': { w: 3840, h: 1646, safe: [1097, 493, 1646, 661], html: `
 <div class="lane" style="top:1452px"></div>
-${crop('IMG_8640.png', 205, 910, 880, 395, 1.05, -300, 150, 'transform:rotate(-2deg);border-color:#3a3a3a')}
-${crop('IMG_8642.png', 270, 1430, 750, 330, 1.0, 230, 760, 'transform:rotate(2.5deg)')}
-${crop('IMG_8641.png', 215, 1733, 860, 450, 0.95, 2980, 120, 'transform:rotate(2deg)')}
-${crop('IMG_8645.png', 200, 1395, 890, 160, 1.2, 2860, 860, 'transform:rotate(-1.5deg)')}
-<div class="post" style="left:1110px;top:520px;width:500px;height:600px"><div>
-  <span style="font-size:96px;letter-spacing:0.08em">MILE</span><span style="font-size:330px;margin-top:10px">0</span></div></div>
-<div style="position:absolute;left:1680px;top:548px;width:1060px">
+${crop('n-sw_0107.png', 150, 1320, 990, 520, 0.95, -300, 130, 'transform:rotate(-2deg);border-color:#3a3a3a')}
+${crop('n-ds_003.png', 270, 1395, 750, 280, 1.05, 230, 800, 'transform:rotate(2.5deg)')}
+${crop('n-ds_002.png', 215, 1395, 860, 430, 0.95, 2980, 110, 'transform:rotate(2deg)')}
+${crop('n-ds_012.png', 200, 1250, 890, 160, 1.2, 2860, 860, 'transform:rotate(-1.5deg)')}
+<img src="${url(path.join(ROOT, 'store', 'icon', 'icon-dusk.png'))}" style="position:absolute;left:1100px;top:513px;width:620px;height:620px;border-radius:139px;box-shadow:0 30px 90px rgba(0,0,0,0.55)">
+<div style="position:absolute;left:1790px;top:560px;width:960px">
   <div style="font-weight:800;font-size:205px;line-height:0.95;letter-spacing:-0.02em">Mile Marker</div>
   <div style="font-weight:600;font-size:66px;line-height:1.15;margin-top:30px;color:#e9e9e9">A text adventure on not quite enough gas.</div>
 </div>` },
@@ -64,18 +63,18 @@ ${crop('IMG_8645.png', 200, 1395, 890, 160, 1.2, 2860, 860, 'transform:rotate(-1
   // Search results: state the obvious, show the game. Headline left, the real screens right.
   'mm-search-3840x2560': { w: 3840, h: 2560, safe: [836, 765, 2168, 1030], html: `
 <div class="lane" style="top:2150px"></div>
-${crop('IMG_8640.png', 205, 910, 880, 395, 1.0, -260, 1640, 'transform:rotate(-3deg);border-color:#3a3a3a')}
-${crop('IMG_8641.png', 215, 1733, 860, 450, 0.9, -180, 260, 'transform:rotate(2deg)')}
+${crop('n-sw_0107.png', 150, 1320, 990, 520, 0.9, -260, 1620, 'transform:rotate(-3deg);border-color:#3a3a3a')}
+${crop('n-ds_002.png', 215, 1395, 860, 430, 0.9, -180, 260, 'transform:rotate(2deg)')}
 ${crop('roads-13242.jpg', 43, 780, 1204, 1100, 0.9, 3150, 330, 'transform:rotate(2deg)')}
-${crop('IMG_8646.png', 43, 795, 1204, 440, 0.9, 3000, 1760, 'transform:rotate(-2deg)')}
+${crop('n-ds_014.png', 40, 535, 1210, 450, 0.9, 3000, 1760, 'transform:rotate(-2deg)')}
 <div style="position:absolute;left:860px;top:800px;width:1140px">
   <div style="font-weight:800;font-size:64px;letter-spacing:0.14em;color:#f7c600">MILE MARKER</div>
   <div style="font-weight:800;font-size:178px;line-height:0.98;letter-spacing:-0.02em;margin-top:26px">A road-trip text adventure.</div>
   <div style="font-weight:600;font-size:72px;line-height:1.2;margin-top:40px;color:#e9e9e9">Four real highways. Not quite enough gas.</div>
 </div>
-${crop('IMG_8637.png', 43, 476, 1204, 254, 0.86, 2060, 520)}
-${crop('IMG_8637.png', 43, 2010, 1204, 670, 0.86, 2060, 790)}
-${crop('IMG_8642.png', 293, 1445, 705, 295, 0.95, 2150, 1440, 'transform:rotate(-2deg)')}
+${crop('n-cap.png', 40, 292, 1210, 253, 0.86, 2060, 520)}
+${crop('n-cap.png', 40, 1962, 1210, 697, 0.86, 2060, 790)}
+${crop('n-ds_003.png', 270, 1395, 750, 280, 0.95, 2150, 1440, 'transform:rotate(-2deg)')}
 ` }
 };
 

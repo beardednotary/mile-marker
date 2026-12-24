@@ -1,5 +1,5 @@
 {
-  "_": "App Store screenshots, set 3 (1.0.1, 2026-12-14): Ray's backgrounds (store/screenshots/bg, upscaled from 852x1846), a headline on a road-sign panel, and crops of the real game placed in a box (the glass panels Ray drew, or open sky). Crops are in source pixels (sources are 1290x2796). box = [x, y, w, h] on the 1290x2796 canvas. Set 2 is in shots-v2.json. Edit, then: node tools/make_store_shots.js",
+  "_": "App Store screenshots, set 4 (1.0.2, 2026-12-23): set 3's backgrounds and headlines, with the game as 1.0.2 draws it (instrument-cluster dashboard, paper choice rows with costs, weathered signs). Sources are captures by tools/capture_scene.js (n-*.png, 1290 wide). Set 3 is in shots-v3.json, set 2 in shots-v2.json. Edit, then: node tools/make_store_shots.js",
   "shots": [
     {
       "headline": "A text adventure across America.",
@@ -15,11 +15,18 @@
       ],
       "crops": [
         {
-          "source": "cap-sw_002.png",
+          "source": "n-sw_002.png",
           "x": 40,
-          "y": 1545,
+          "y": 1638,
           "w": 1210,
-          "h": 815
+          "h": 92
+        },
+        {
+          "source": "n-sw_002.png",
+          "x": 40,
+          "y": 1945,
+          "w": 1210,
+          "h": 680
         }
       ]
     },
@@ -37,18 +44,18 @@
       ],
       "crops": [
         {
-          "source": "IMG_8637.png",
-          "x": 43,
-          "y": 476,
-          "w": 1204,
-          "h": 254
+          "source": "n-cap.png",
+          "x": 40,
+          "y": 292,
+          "w": 1210,
+          "h": 253
         },
         {
-          "source": "IMG_8637.png",
-          "x": 43,
-          "y": 2010,
-          "w": 1204,
-          "h": 670
+          "source": "n-cap.png",
+          "x": 40,
+          "y": 1962,
+          "w": 1210,
+          "h": 697
         }
       ]
     },
@@ -66,18 +73,18 @@
       ],
       "crops": [
         {
-          "source": "cap-ds_005.png",
+          "source": "n-ds_005.png",
           "x": 40,
-          "y": 1480,
+          "y": 1572,
           "w": 1210,
-          "h": 170
+          "h": 158
         },
         {
-          "source": "cap-ds_005.png",
+          "source": "n-ds_005.png",
           "x": 40,
-          "y": 1935,
+          "y": 1857,
           "w": 1210,
-          "h": 575
+          "h": 650
         }
       ]
     },
@@ -117,18 +124,18 @@
       ],
       "crops": [
         {
-          "source": "IMG_8640.png",
-          "x": 43,
-          "y": 476,
-          "w": 1204,
-          "h": 254
+          "source": "n-sw_0107.png",
+          "x": 40,
+          "y": 292,
+          "w": 1210,
+          "h": 253
         },
         {
-          "source": "IMG_8640.png",
-          "x": 195,
-          "y": 905,
-          "w": 900,
-          "h": 400
+          "source": "n-sw_0107.png",
+          "x": 150,
+          "y": 1320,
+          "w": 990,
+          "h": 520
         }
       ]
     },
@@ -146,18 +153,11 @@
       ],
       "crops": [
         {
-          "source": "IMG_8646.png",
-          "x": 43,
-          "y": 795,
-          "w": 1204,
-          "h": 440
-        },
-        {
-          "source": "IMG_8646.png",
-          "x": 43,
-          "y": 2545,
-          "w": 1204,
-          "h": 150
+          "source": "n-ds_014.png",
+          "x": 40,
+          "y": 292,
+          "w": 1210,
+          "h": 688
         }
       ]
     }

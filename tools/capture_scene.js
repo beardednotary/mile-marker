@@ -90,6 +90,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     startGame();
     await new Promise(r => setTimeout(r, 400));
     Object.assign(state.stats, ${statsJson});
+    Object.assign(state.flags = state.flags || {}, ${process.env.CAP_FLAGS || '{}'});
+    Object.assign(state, ${process.env.CAP_STATE || '{}'});
     // "node>i": open node, take its choice i, and capture where that leads (shows the change).
     const [startNode, pick] = ${JSON.stringify(node)}.split('>');
     loadNode(startNode);
@@ -104,7 +106,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       await new Promise(r => setTimeout(r, 900));
     }
     if (pick == null) { try { updateStatsUI(); } catch (e) {} }
-    return { node: state.currentNode, mile: state.currentMile, choices: document.querySelectorAll('#choices .choice-btn').length };
+    // Where things are, in screenshot pixels (x3), so crops can be exact.
+    const R = el => { if (!el) return null; const r = el.getBoundingClientRect(); return [Math.round(r.left * 3), Math.round(r.top * 3), Math.round(r.width * 3), Math.round(r.height * 3)]; };
+    const paras = [...document.querySelectorAll('#scene-text > p, #scene-text > div')].filter(e => e.offsetHeight);
+    return { node: state.currentNode, mile: state.currentMile, choices: document.querySelectorAll('#choices .choice-btn').length,
+      rects: { header: R(document.getElementById('header')), stats: R(document.getElementById('stats-panel')), title: R(document.getElementById('scene-header')),
+        choices: R(document.getElementById('choices')), signs: [...document.querySelectorAll('#scene-text .rs-wrap')].map(R),
+        banner: R(document.querySelector('.victory-banner, .arrival-banner, #victory-banner')), lastPara: R(paras[paras.length - 1]) } };
   })()`);
   await wait(500);
   const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
