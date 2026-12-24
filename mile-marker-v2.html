@@ -2554,9 +2554,9 @@ const SAVE_KEY = 'mm_save';
 // before the first screen, because iOS is allowed to clear a web view's storage.
 const STORE_KEYS = ['mm_save', 'mm_record', 'mm_memory', 'mm_keepsakes', 'mm_last_car', 'mm_owned', 'mm_review_asked'];
 function nativeBridge() { return (typeof window !== 'undefined' && window.MMNative) || null; }
-// ?look=worn: the weathering prototype (see the CSS block of the same name). Off unless asked for.
+// The weathered look (CSS under html.look-worn). On by default since 2026-12-23; ?look=plain turns it off.
 (function lookWorn() {
-  if (typeof location === 'undefined' || typeof document === 'undefined' || !/[?&]look=worn\b/.test(location.search || '')) return;
+  if (typeof location === 'undefined' || typeof document === 'undefined' || typeof document.addEventListener !== 'function' || /[?&]look=plain\b/.test(location.search || '')) return;
   document.documentElement.classList.add('look-worn');
   const defs = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
     '<filter id="mm-brush" x="-4%" y="-10%" width="108%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="n"/>' +
@@ -3255,7 +3255,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-12-23.1';
+const BUILD = '2026-12-23.2';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
