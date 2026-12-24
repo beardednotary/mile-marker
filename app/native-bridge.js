@@ -25,6 +25,7 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { Purchases, PRODUCT_CATEGORY, PURCHASES_ERROR_CODE } from '@revenuecat/purchases-capacitor';
 import { InAppReview } from '@capacitor-community/in-app-review';
+import { SafeArea } from 'capacitor-plugin-safe-area';
 import CONFIG from './store-config.json';
 
 // One product opens every road. In RevenueCat it is attached to one entitlement, all_roads.
@@ -136,6 +137,18 @@ if (Capacitor.isNativePlatform()) {
       StatusBar.setStyle({ style: Style.Light }).catch(() => {});
     }
   };
+
+  // The notch and the home bar, read from iOS itself. The game's CSS uses the larger of these
+  // and env(safe-area-inset-*): on 1.0.1 (build 8) the web view reported a top inset of 0 and the
+  // sign sat under the Dynamic Island. iOS only; Android lays the web view out inside its bars.
+  if (platform === 'ios') {
+    const applyInsets = data => {
+      const i = (data && data.insets) || {}, root = document.documentElement.style;
+      ['top', 'right', 'bottom', 'left'].forEach(k => root.setProperty(`--mm-safe-${k}`, (Number(i[k]) || 0) + 'px'));
+    };
+    SafeArea.getSafeAreaInsets().then(applyInsets).catch(() => {});
+    SafeArea.addListener('safeAreaChanged', applyInsets).catch(() => {});
+  }
 
   // If the game never gets as far as ready(), do not leave the splash up for ever.
   setTimeout(() => { SplashScreen.hide().catch(() => {}); }, 5000);

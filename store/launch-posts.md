@@ -14,7 +14,7 @@ Links: web demo `https://dahvio.com/mile-marker` · App Store `https://apps.appl
 
 **Title:** I made a choice-based road trip game where you never have quite enough gas (free in the browser)
 
-**Image:** the trading post signs at night (IMG_8640)
+**Image:** `store/reddit/01-trading-post-night.png`
 
 ```
 This is my first game. It's called Mile Marker, and it's a choice-based text game about driving across America with not quite enough gas or money.
@@ -36,7 +36,7 @@ I'd really like to hear where the writing works and where it doesn't, and whethe
 
 **Title:** Mile Marker: a choice-based text game about crossing America on not quite enough gas
 
-**Image:** the missing gas cap scene, with the stats and the three choices (IMG_8637)
+**Image:** `store/reddit/02-gas-cap.png`
 
 ```
 Heads up first: this one is choice-based, not a parser game. You pick from the choices on screen instead of typing.
@@ -57,7 +57,7 @@ Happy to answer anything about how it works.
 
 **Title:** My first game: a text adventure about driving across America with not quite enough gas. No ads, works offline, first 300 miles free
 
-**Images:** the roads screen (roads-13242.jpg), then the gas cap scene (IMG_8637)
+**Images:** `store/reddit/03-roads.png`, then `store/reddit/02-gas-cap.png`
 
 ```
 I'm a solo developer and this is my first game, Mile Marker. It's a text adventure: you read, then choose.

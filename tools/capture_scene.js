@@ -35,7 +35,17 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await send('Page.enable');
   await send('Page.navigate', { url: `http://127.0.0.1:8791/mile-marker-v2.html?cap=${Date.now()}` });
   await wait(2500);
-  const info = await evalJs(`(async () => {
+  // node "roads": the first screen as the iPhone app shows it to a new player (store on,
+  // nothing bought yet), instead of a scene.
+  const info = node === 'roads' ? await evalJs(`(async () => {
+    try { localStorage.clear(); } catch (e) {}
+    document.documentElement.classList.add('app');
+    window.MMNative = { store: true, platform: 'ios', prices: async () => ({}), owned: async () => [],
+      buy: async () => false, restore: async () => [], review() {}, rate() {} };
+    renderRoads();
+    await new Promise(r => setTimeout(r, 600));
+    return { roads: document.querySelectorAll('.rt-card').length };
+  })()`) : await evalJs(`(async () => {
     try { localStorage.clear(); } catch (e) {}
     document.documentElement.classList.add('app');
     showTravellers(${JSON.stringify(route)});
