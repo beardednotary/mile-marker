@@ -79,10 +79,14 @@ function splash(bg) {
   return svg(S, sign((S - w) / 2, (S - h) / 2, w, h, 44, 15), bg);
 }
 
-// Ray's icon (2026-11-24). When assets/source/icon-mile-0.png exists it is the app icon,
-// and the drawn stand-in above is only used for the splash. Never overwrite it from here.
-const ART = path.join(OUT, 'source', 'icon-mile-0.png');
-const ART_GREEN = '#026b52';   // sampled from the art, so the Android background layer meets it seamlessly
+// The app icon art, as Ray supplied it. Since 1.0.2 (2026-12-23) it is the fuel gauge on a dusk
+// sky (assets/source/icon-dusk.png, made by tools/make_icon_variants.py from his image); before
+// that the MILE 0 sign (icon-mile-0.png, kept). The first one that exists is used, for the icon
+// and the splash tile. Never overwrite them from here.
+const ART = [path.join(OUT, 'source', 'icon-dusk.png'), path.join(OUT, 'source', 'icon-mile-0.png')].find(p => fs.existsSync(p)) || path.join(OUT, 'source', 'icon-dusk.png');
+// The Android adaptive icon's background layer, so it meets the art without a seam: the dusk
+// art's average edge colour, or the MILE 0 sign's green.
+const ART_GREEN = /icon-dusk/.test(ART) ? '#a2484c' : '#026b52';
 
 const jobs = [];
 if (!fs.existsSync(ART)) jobs.push(

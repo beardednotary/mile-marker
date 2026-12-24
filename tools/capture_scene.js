@@ -31,7 +31,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const send = (method, params = {}) => new Promise(r => { const i = ++id; pending[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
   const evalJs = async expr => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result && r.result.exceptionDetails) throw new Error(JSON.stringify(r.result.exceptionDetails)); return r.result && r.result.result && r.result.result.value; };
 
-  await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 932, deviceScaleFactor: 3, mobile: true });
+  const CAP_W = Number(process.env.CAP_W) || 430, CAP_H = Number(process.env.CAP_H) || 932;
+  await send('Emulation.setDeviceMetricsOverride', { width: CAP_W, height: CAP_H, deviceScaleFactor: 3, mobile: true });
   await send('Page.enable');
   await send('Page.navigate', { url: `http://127.0.0.1:8791/mile-marker-v2.html?cap=${Date.now()}${extraQuery ? '&' + extraQuery : ''}` });
   await wait(2500);

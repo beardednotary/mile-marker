@@ -492,6 +492,7 @@ html.ui-next #location-name .loc-place { display: block; font-size: 10px; font-w
 html.ui-next #location-name .loc-sep { display: none; }
 html.ui-next #location-name .loc-stop { display: block; font-size: 27px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; color: var(--text); margin-top: 3px; }
 html.ui-next #scene-header .location-dot { display: none; }
+html.ui-next #location-name .loc-stop::first-letter { text-transform: uppercase; }
 
 /* choices: paper rows, a band for what kind of choice it is, the cost on the right */
 html.ui-next .choice-btn { grid-template-columns: 6px 1fr auto; grid-template-areas: "pre text cost" "pre sub cost"; column-gap: 12px;
@@ -2610,9 +2611,9 @@ const SAVE_KEY = 'mm_save';
 // before the first screen, because iOS is allowed to clear a web view's storage.
 const STORE_KEYS = ['mm_save', 'mm_record', 'mm_memory', 'mm_keepsakes', 'mm_last_car', 'mm_owned', 'mm_review_asked'];
 function nativeBridge() { return (typeof window !== 'undefined' && window.MMNative) || null; }
-// ?ui=next: the dashboard and choices prototype (CSS under html.ui-next). Off unless asked for.
+// The instrument-cluster dashboard and paper choice rows (CSS under html.ui-next). On by default since 1.0.2; ?ui=old turns it off.
 (function uiNext() {
-  if (typeof location === 'undefined' || typeof document === 'undefined' || !/[?&]ui=next\b/.test(location.search || '')) return;
+  if (typeof location === 'undefined' || typeof document === 'undefined' || !document.documentElement || /[?&]ui=old\b/.test(location.search || '')) return;
   document.documentElement.classList.add('ui-next');
 })();
 // The weathered look (CSS under html.look-worn). On by default since 2026-12-23; ?look=plain turns it off.
@@ -3327,7 +3328,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-12-23.2';
+const BUILD = '2026-12-23.3';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
