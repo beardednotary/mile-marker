@@ -37,7 +37,43 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   await wait(2500);
   // node "roads": the first screen as the iPhone app shows it to a new player (store on,
   // nothing bought yet), instead of a scene.
-  const info = node === 'roads' ? await evalJs(`(async () => {
+  // node "gallery": every kind of sign the four roads draw, one under the other, built by the
+  // same functions the scenes call. route = "day" or "night". For judging a restyle at a glance.
+  const GALLERY = [
+    "SW_SIGN.paint(['TRADING POST', 'MOCCASINS &middot; ICE', '42 MILES'], { arrow: true })",
+    "SW_SIGN.paint(['TRADING POST', 'MOCCASINS &middot; ICE', '22 MILES'], { arrow: true, worn: true })",
+    "SW_SIGN.detour('DETOUR', ['ROAD WORK AHEAD', 'TAKE EXIT 131'])",
+    "DS_SIGN.marquee(['REVIVAL THIS WEEK', 'ALL WELCOME', 'EVEN YOU', ['TRAVELERS ESPECIALLY', 'small']])",
+    "DS_SIGN.cardboard(['MAPS', 'DIRECTIONS', 'LOCAL KNOWLEDGE'])",
+    "DS_SIGN.white(['DO NOT PICK UP', 'HITCHHIKERS'])",
+    "DS_SIGN.green('EAST 98', 'Mobile', 112)",
+    "PC_SIGN.brown([['Cape Meares'], ['Cape Lookout'], ['Cape Kiwanda']], 'Three Capes Scenic Loop')",
+    "PC_SIGN.card(['NEXT GAS<br>LINCOLN CITY 22 MI', 'NOTHING ON THE<br>BEACH ROADS'], 'WE ARE NOT KIDDING')",
+    "PC_SIGN.chalk('WHALES', ['grays all summer', '1 hr &middot; next boat 11:30'], '$25 cash')",
+    "PC_SIGN.book('Jake', 412)",
+    "PC_SIGN.gantry()",
+    "HL_SIGN.led('6:41', '&minus;22&deg;F')",
+    "HL_SIGN.green([['Devils Lake']], 'WEST 2')",
+    "HL_SIGN.closed('NO TRAVEL &middot; GROUND BLIZZARD')",
+    "HL_SIGN.white(['GEOGRAPHICAL CENTER', 'OF NORTH AMERICA', 'RUGBY, N.D.'])",
+    "HL_SIGN.brown(['BEAR PAW BATTLEFIELD', '16 MILES'])"
+  ];
+  if (node === 'gallery') await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 2560, deviceScaleFactor: 2, mobile: true });
+  const info = node === 'gallery' ? await evalJs(`(async () => {
+    try { localStorage.clear(); } catch (e) {}
+    document.documentElement.classList.add('app');
+    showTravellers('southwest'); selectedArchetype = 'drifter'; startGame();
+    await new Promise(r => setTimeout(r, 400));
+    loadNode('sw_002'); await new Promise(r => setTimeout(r, 300)); try { skipAnimation(); } catch (e) {}
+    document.body.dataset.time = ${JSON.stringify(route === 'night' ? 'night' : 'day')};
+    const calls = ${JSON.stringify(GALLERY)};
+    const st = document.getElementById('scene-text');
+    st.innerHTML = calls.map(c => { let h = ''; try { h = eval(c); } catch (e) { h = '<p>' + c + ': ' + e.message + '</p>'; } return h; }).join('<div style="height:14px"></div>');
+    document.getElementById('choices-section').style.display = 'none';
+    try { handLetter(st); } catch (e) {}
+    await new Promise(r => setTimeout(r, 600));
+    return { signs: calls.length };
+  })()`) : node === 'roads' ? await evalJs(`(async () => {
     try { localStorage.clear(); } catch (e) {}
     document.documentElement.classList.add('app');
     window.MMNative = { store: true, platform: 'ios', prices: async () => ({}), owned: async () => [],
