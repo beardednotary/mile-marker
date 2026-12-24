@@ -171,6 +171,22 @@ A debug build is confirmed building and running from this machine (see the end o
 
 ---
 
+## 1.0.2 (2026-12-23)
+
+- **App:** the notch fix (insets read from iOS, capacitor-plugin-safe-area 5.0.1; Codemagic's default
+  moved to Xcode 27.2), the weathered signs, the instrument-cluster dashboard with changes under each
+  gauge, paper choice rows with the cost on the right, scene names as headings, and the Dusk
+  fuel-gauge icon and splash. Build 11.
+- **Screenshots:** set 4 (`store/screenshots/shots.json`). App Store Connect now requires the 6.3"
+  iPhone size (1206x2622) and uses it for every iPhone; the 6.9" (1290x2796) slot is optional. The
+  uploaded set is `store/screenshots/out-6.3/` (the 1290 renders scaled 0.938 and trimmed 2px a side).
+- **Header and search card:** regenerated with the new look and the Dusk icon (`store/creative/`).
+- **What's New:**
+
+```
+A new dashboard, and every choice now shows what it costs. The signs along the road have weathered. Fixed the top of the screen sitting under the clock and camera on newer iPhones.
+```
+
 ## 1.0.1 (2026-12-14)
 
 - **App:** after a purchase goes through, the game asks once for a rating (the iOS rating sheet;
