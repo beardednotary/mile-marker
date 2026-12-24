@@ -89,11 +89,20 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     startGame();
     await new Promise(r => setTimeout(r, 400));
     Object.assign(state.stats, ${statsJson});
-    loadNode(${JSON.stringify(node)});
+    // "node>i": open node, take its choice i, and capture where that leads (shows the change).
+    const [startNode, pick] = ${JSON.stringify(node)}.split('>');
+    loadNode(startNode);
     await new Promise(r => setTimeout(r, 600));
     try { skipAnimation(); } catch (e) {}
     await new Promise(r => setTimeout(r, 800));
-    try { updateStatsUI(); } catch (e) {}
+    if (pick != null) {
+      state.animating = false;
+      handleChoice(NODES[startNode].choices[Number(pick)]);
+      await new Promise(r => setTimeout(r, 1500));
+      try { skipAnimation(); } catch (e) {}
+      await new Promise(r => setTimeout(r, 900));
+    }
+    if (pick == null) { try { updateStatsUI(); } catch (e) {} }
     return { node: state.currentNode, mile: state.currentMile, choices: document.querySelectorAll('#choices .choice-btn').length };
   })()`);
   await wait(500);
