@@ -8,7 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
 
-const [out, route, node, arch = 'drifter', statsJson = '{}'] = process.argv.slice(2);
+const [out, route, node, arch = 'drifter', statsJson = '{}', extraQuery = ''] = process.argv.slice(2);
 if (!out || !route || !node) { console.error('usage: capture_scene.js <out.png> <route> <node> [archetype] [statsJSON]'); process.exit(1); }
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
@@ -33,7 +33,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
   await send('Emulation.setDeviceMetricsOverride', { width: 430, height: 932, deviceScaleFactor: 3, mobile: true });
   await send('Page.enable');
-  await send('Page.navigate', { url: `http://127.0.0.1:8791/mile-marker-v2.html?cap=${Date.now()}` });
+  await send('Page.navigate', { url: `http://127.0.0.1:8791/mile-marker-v2.html?cap=${Date.now()}${extraQuery ? '&' + extraQuery : ''}` });
   await wait(2500);
   // node "roads": the first screen as the iPhone app shows it to a new player (store on,
   // nothing bought yet), instead of a scene.
