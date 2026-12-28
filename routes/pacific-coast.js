@@ -1967,6 +1967,7 @@ const PACIFIC_COAST = {
   // K1 — WESTPORT. Twenty-eight miles of switchbacks over the hill, and then the sea,
   // which the player has not seen from the road in a hundred and forty miles.
   pc_k01: {
+    beat: true,   // keeps its own screen under ?flow=fold: pulled over at the first full view of the sea
     location: "CA-1 — Westport",
     tags: ["travel","quiet"],
     mile: 567,
@@ -2328,6 +2329,7 @@ const PACIFIC_COAST = {
 
   // KD — STINSON AND MUIR, BY DAY. The second ask, taken. The last long way.
   pc_kd_shore: {
+    beat: true,   // keeps its own screen under ?flow=fold: the last long way, before the bridge
     location: "CA-1 — Stinson Beach and Muir Beach",
     tags: ["quiet"],
     mile: 738,
@@ -2345,6 +2347,7 @@ const PACIFIC_COAST = {
 
   // KN — STINSON AND MUIR, AT NIGHT. Driven already, in the choice's outcome.
   pc_kn_shore: {
+    beat: true,   // keeps its own screen under ?flow=fold: the last long way, before the bridge
     location: "CA-1 — above Muir Beach, night",
     tags: ["night"],
     time: "night",

@@ -1241,6 +1241,7 @@ const NODES = {
   },
 
   sw_005a: {
+    beat: true,   // keeps its own screen under ?flow=fold: the warning, then the next scene repeats it
     location: "Unnamed Two-Lane — off I-40",
     tags: ["elcamino","travel"],
     mile: 98, paywall: false,
@@ -1489,6 +1490,7 @@ const NODES = {
   },
 
   sw_008a: {
+    beat: true,   // keeps its own screen under ?flow=fold: the night, before Morning
     location: "Night Stop — Two Taps",
     tags: ["night","character"],
     mile: 300, paywall: false,
@@ -1501,6 +1503,7 @@ const NODES = {
   },
 
   sw_008b: {
+    beat: true,   // keeps its own screen under ?flow=fold: the night, before Morning
     location: "Night Stop — Empty Lot",
     tags: ["night","tension"],
     mile: 300, paywall: false,
@@ -1513,6 +1516,7 @@ const NODES = {
   },
 
   sw_008c: {
+    beat: true,   // keeps its own screen under ?flow=fold: the night, before Morning
     location: "Night Stop — Waiting It Out",
     tags: ["night"],
     mile: 300, paywall: false,
@@ -1538,6 +1542,7 @@ const NODES = {
   },
 
   sw_008e: {
+    beat: true,   // keeps its own screen under ?flow=fold: the night, before Morning
     location: "Night Stop — Nothing There",
     tags: ["night","tension"],
     mile: 300, paywall: false,
@@ -1826,6 +1831,7 @@ const NODES = {
   },
 
   sw_010a: {
+    beat: true,   // keeps its own screen under ?flow=fold: the last of the El Camino
     location: "Rest Area — Picnic Table",
     tags: ["elcamino","character"],
     mile: 400, paywall: false,
@@ -1836,6 +1842,7 @@ const NODES = {
   },
 
   sw_010b: {
+    beat: true,   // keeps its own screen under ?flow=fold: the last of the El Camino
     location: "Rest Area — Picnic Table",
     tags: ["elcamino","character"],
     mile: 400, paywall: false,
@@ -1846,6 +1853,7 @@ const NODES = {
   },
 
   sw_010c: {
+    beat: true,   // keeps its own screen under ?flow=fold: the last of the El Camino
     location: "Rest Area — Picnic Table",
     tags: ["elcamino","tension"],
     mile: 400, paywall: false,
@@ -1856,6 +1864,7 @@ const NODES = {
   },
 
   sw_010d: {
+    beat: true,   // keeps its own screen under ?flow=fold: the last of the El Camino
     location: "Rest Area",
     tags: ["elcamino","travel"],
     mile: 400, paywall: false,
@@ -2189,6 +2198,7 @@ const NODES = {
   },
 
   sw_011_help: {
+    beat: true,   // keeps its own screen under ?flow=fold: arriving
     location: "New Mexico — First Gas Station",
     tags: ["money","character"],
     mile: 580, paywall: false,
@@ -2237,6 +2247,7 @@ const NODES = {
   },
 
   sw_011d: {
+    beat: true,   // keeps its own screen under ?flow=fold: arriving
     location: "I-40 Eastbound — Final Miles",
     tags: ["travel"],
     mile: 610, paywall: false,
@@ -3328,7 +3339,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-12-23.3';
+const BUILD = '2026-12-27.3';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3419,7 +3430,24 @@ function handLetter(root) {
   });
 }
 
-function loadNode(nodeId) {
+// A screen with one way out is not a screen of its own (see loadNode). On by default since
+// 2026-12-27; ?flow=old turns it off. Off in the node harness, which has no location.
+const FLOW_FOLD = (typeof globalThis !== 'undefined' && globalThis.__FLOW_FOLD === true) ||
+  (typeof location !== 'undefined' && !!location && !/[?&]flow=old\b/.test(location.search || ''));
+
+// The one choice a scene offers, if that is all it offers and taking it decides nothing:
+// no roll, no pump, no price, no lock, no stranding, and it goes somewhere else.
+function foldThrough(nodeId, node) {
+  if (!FLOW_FOLD || node.beat || node.isVictory || node.runEnd || /^(strand_|death_)/.test(nodeId)) return null;
+  const vis = (node.choices || []).filter(c => !c.showIf || c.showIf(state));
+  if (vis.length !== 1) return null;
+  const c = vis[0];
+  if (c.check || c.pump || c.action || c.strand || c.take || c.requires || c.addMiles || c.outcome || !c.next) return null;
+  if (resolveSlot(c.next) === nodeId || isChoiceLocked(c)) return null;
+  return c;
+}
+
+function loadNode(nodeId, lead) {
   if (nodeId === '__RESUME__') nodeId = state.strandReturn || R().strandFallback;
   // The stranding scenes are shared by every route. The shoulder is whichever road
   // you were on when it stopped pulling.
@@ -3484,9 +3512,45 @@ function loadNode(nodeId) {
     text = copy;
   }
 
+  // Take the only way out the way handleChoice would, and carry this scene's text forward.
+  const _pass = foldThrough(nodeId, node);
+  if (_pass) {
+    const carried = (lead || []).concat(text.filter(p => !(typeof p === 'string' && p.indexOf('%%RADIO%%') === 0)));
+    applyFlags(_pass.flags);
+    if (_pass.road) state.road = Math.max(-8, Math.min(8, (state.road || 0) + _pass.road));
+    const before = (state.lastEffects || []).slice();
+    applyDeltas(_pass.deltas || {});
+    const eventFx = state.lastEffects.slice();
+    const trip = mileageCost(_pass.next);
+    if (trip.tank) applyDeltas({ tank: trip.tank }, trip.miles);
+    state.lastEffects = before.concat(eventFx, trip.tank ? state.lastEffects : []);
+    updateStatsUI(state.lastEffects);
+    if (state.stats.tank <= 0) { strandOut(_pass.next); return; }
+    loadNode(_pass.next, carried);
+    return;
+  }
+  if (lead && lead.length) text = lead.map(p => '%%LEAD%%' + p).concat(['%%RULE%%'], text);
+
   const sceneText = document.getElementById('scene-text');
   sceneText.innerHTML = '';
   text.forEach(p => {
+    if (p === '%%RULE%%') {
+      const hr = document.createElement('div');
+      hr.className = 'scene-paragraph fold-rule';
+      hr.dataset.lead = '1';
+      hr.style.cssText = 'border-top:2px solid rgba(128,128,128,0.35);margin:12px 0;';
+      sceneText.appendChild(hr);
+      return;
+    }
+    if (typeof p === 'string' && p.indexOf('%%LEAD%%') === 0) {
+      const div = document.createElement('div');
+      div.className = 'scene-paragraph fold-lead';
+      div.dataset.lead = '1';
+      div.innerHTML = p.slice(8);
+      handLetter(div);
+      sceneText.appendChild(div);
+      return;
+    }
     const div = document.createElement('div');
     if (typeof p === 'string' && p.indexOf('%%RADIO%%') === 0) {
       div.className = 'scene-paragraph radio';
@@ -3510,11 +3574,15 @@ function loadNode(nodeId) {
   document.getElementById('scene').scrollTop = 0;
 
   const paragraphs = sceneText.querySelectorAll('.scene-paragraph');
-  paragraphs.forEach((p, i) => {
-    state.timeouts.push(setTimeout(() => p.classList.add('visible'), i * 550 + 200));
+  // Same 550ms rhythm as always; text carried over from a folded screen comes in at 300.
+  let _at = 200;
+  paragraphs.forEach((p) => {
+    const at = _at;
+    state.timeouts.push(setTimeout(() => p.classList.add('visible'), at));
+    _at += (p.dataset && p.dataset.lead) ? 300 : 550;
   });
 
-  const afterText = paragraphs.length * 550 + 600;
+  const afterText = _at + 400;
 
   if (node.isVictory) {
     state.timeouts.push(setTimeout(() => {
@@ -3629,6 +3697,7 @@ function handleChoice(choice) {
   const told = prose ? (typeof prose === 'function' ? prose(state) : prose) : null;
   // A look, a fill, a word with somebody: you are still where you were.
   if (result.next && resolveSlot(result.next) === state.currentNode) { stayHere(told); return; }
+  if (told && FLOW_FOLD) { loadNode(result.next, told); return; }
   if (told) {
     saveGame(result.next);   // closing the app mid-outcome resumes after the choice, not before it
     showOutcomeThen(told, result.next);

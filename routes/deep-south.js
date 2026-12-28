@@ -1459,6 +1459,7 @@ const DEEP_SOUTH = {
   // over that is not confirmed as anything.
   // ═════════════════════════════════════════════════════════════════════════
   ds_013: {
+    beat: true,   // keeps its own screen under ?flow=fold: the bridge into the city, before the end
     location: "Mobile Bay — the Causeway",
     tags: ["travel","elcamino","night"],
     mile: 537,
