@@ -171,6 +171,19 @@ A debug build is confirmed building and running from this machine (see the end o
 
 ---
 
+## 1.0.3 (2026-12-28)
+
+- **App:** one-button screens and the Continue after a luck roll fold into the next decision
+  (`flow=fold`, commit 6916b23). Scenes marked `beat: true` keep their own screen. Prompted by
+  r/interactivefiction feedback that the game read more than it played. No other changes.
+- **Metadata:** none. Screenshots, subtitle, keywords and description stay. Description mentions
+  no other game by name (Guideline 2.3.7), so "Oregon Trail" stays out of the listing.
+- **What's New:**
+
+```
+Less tapping, more deciding. When a scene had only one way forward, it now runs straight into your next choice instead of waiting for you to press Continue. The moments that need a pause still get one.
+```
+
 ## 1.0.2 (2026-12-23)
 
 - **App:** the notch fix (insets read from iOS, capacitor-plugin-safe-area 5.0.1; Codemagic's default
