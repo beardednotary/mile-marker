@@ -1033,7 +1033,7 @@ const NODES = {
     mile: 67,
     paywall: false,
     textFn: (s) => s.flags.hitchhiker_picked_up
-      ? ["The highway opens back up past Needles. Flat and long and exactly the same as before. You turn the radio on. Static mostly. Something country underneath it.", "The road keeps going."]
+      ? ["You turn the radio on. Static mostly. Something country underneath it."]
       : ["You check the mirror once. They've turned to watch you go. There's something on the ground beside them you didn't see before. You don't look again.", "The road keeps going."],
     choices: [
       { text: "Keep going", sub: "Rattlesnake Flats is ahead", type: "neutral", next: "sw_003_needles" }
@@ -1481,7 +1481,7 @@ const NODES = {
     location: "I-40 Eastbound — Painted Flats Construction",
     tags: ["navigation","tension"],
     mile: 195, paywall: false,
-    text: ["The highway stays clear for two miles.", "Then the cones start.", "Orange barrels in the median first, then both lanes narrowing to one, then a flagger in a yellow vest holding a SLOW paddle with the look of someone who has been standing in the sun since six this morning.", "You sit.", "The line ahead is seven cars. Eight. A pickup behind you closes off the exit.", "Painted Flats Construction Zone — Next 3 Miles.", "Your tank ticks down while you idle. You watch the temperature gauge. You watch the cars ahead not move.", "Thirty-eight minutes. That's how long it takes.", "When you finally clear it your tank is measurably worse and the sun is lower than you wanted it to be."],
+    text: ["The highway stays clear for two miles.", "Then the cones start.", "Orange barrels in the median first, then both lanes narrowing to one, then a flagger in a yellow vest holding a SLOW paddle with the look of someone who has been standing in the sun since six this morning.", "You sit.", "The line ahead is seven cars. Eight. A pickup behind you closes off the exit.", "Painted Flats Construction Zone — Next 3 Miles.", "Your tank ticks down while you idle. You watch the temperature gauge. You watch the cars ahead not move.", "Thirty-eight minutes. That's how long it takes.", "When you finally clear it your tank is measurably worse and the sun is lower than you wanted it to be.", "Forty miles on, the brake lights come on again."],
     choices: [
       { text: "Finally. Keep moving.", sub: "Less gas, less daylight. Should've taken the detour.", type: "neutral", next: "sw_006b2" }
     ]
@@ -3463,7 +3463,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2027-01-01.1';
+const BUILD = '2027-01-01.3';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
