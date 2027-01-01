@@ -863,6 +863,27 @@ const SW_SIGN = {
     lines.map(l => "<span class='d2 hand'>" + l + "</span>").join('') + "</div></div>"
 };
 
+// ?setup=short: sw_002's road and ride, moved to after the choice. Same words as sw_002/sw_002a.
+const SW_FLAT = [
+  "Forty miles out of Barstow the road goes flat and the world goes quiet.",
+  "No exits. No overpasses. Nothing but creosote and powerlines and the kind of heat that makes distant asphalt look like water."
+];
+const SW_RIDE = [
+  "They reach for the passenger door, then stop.",
+  "'One second.'",
+  "%%STASHED_ITEM%%",
+  "Then they get in without another word.",
+  "You pull back onto the highway. The AC is fighting a losing battle. Neither of you speaks for a while and somehow that feels correct.",
+  "The miles go. You learn three things about them: they don't fidget, they don't ask questions, and they watch the side mirrors more than the road ahead."
+];
+// sw_001's on-ramp, after breakfast or coffee. Reads the run's burn like the setup does.
+const SW_ONRAMP = () => {
+  const b = burnMod();
+  return ["The sign over the eastbound on-ramp says NEEDLES."].concat(
+    b >= 1.07 ? ["Out there it will be worse. It is always worse out there."]
+    : b <= 0.93 ? ["The vinyl isn't sticking to your arms yet. You'll take it. It won't last."] : []);
+};
+
 // Cord / El Camino continuity rules:
 // 1. He is never impossible, only improbable. The player looks away, the road curves, or a plausible alternate road exists.
 // 2. Until flags.knows_cord_name is true, player-facing text must not call him Cord.
@@ -892,9 +913,22 @@ const NODES = {
       else                base.push("The sign over the eastbound on-ramp says NEEDLES. Heat already coming off the asphalt and it's not even nine.");
       return base;
     },
+    // ?setup=short: what's in front of you. The menu and the waitress come after you order.
+    brief: (s) => {
+      const b = burnMod();
+      return [
+        "The coffee is bad but it's cheap and the AC works.",
+        "The card in your wallet stopped being a card somewhere around Bakersfield. What's in the wallet is what there is.",
+        b >= 1.07 ? "The bank across the street has a clock that does the temperature too. It already says 104, and it is not yet nine."
+          : b <= 0.93 ? "There's cloud over the pass this morning."
+          : "Heat already coming off the asphalt and it's not even nine."
+      ];
+    },
     choices: [
-      { text: "Order the breakfast plate", sub: "Costs a few dollars. You start the day fed.", type: "safe", next: "sw_002", deltas: { wallet: -9, gut: +1 } },
-      { text: "Just the coffee and go", sub: "Safe — saves the money. You'll be hungry by Needles.", type: "neutral", next: "sw_002", deltas: { wallet: -3, gut: -1 } },
+      { text: "Order the breakfast plate", sub: "Costs a few dollars. You start the day fed.", type: "safe", next: "sw_002", deltas: { wallet: -9, gut: +1 },
+        after: () => ["Eggs, toast, hash browns, choice of meat. Your wallet had other opinions. Your stomach won.", "Your waitress refills your cup twice without asking. That's either hospitality or pity. Hard to tell out here."].concat(SW_ONRAMP()) },
+      { text: "Just the coffee and go", sub: "Safe — saves the money. You'll be hungry by Needles.", type: "neutral", next: "sw_002", deltas: { wallet: -3, gut: -1 },
+        after: () => ["Your waitress refills your cup twice without asking. That's either hospitality or pity. Hard to tell out here."].concat(SW_ONRAMP()) },
       { text: "Ask if they're hiring", sub: "Risky — it could mean a few dollars, or an hour gone.", type: "risky", check: { stat: "nerve", difficulty: 6 }, success: { next: "sw_002", outcome: "deb_success", deltas: { wallet: +18, gut: +1 } }, failure: { next: "sw_002", outcome: "deb_fail", deltas: { wallet: -3, nerve: -1 } } }
     ],
     outcomes: {
@@ -915,10 +949,15 @@ const NODES = {
       "Someone is standing on the shoulder. Not walking. Standing. Facing the oncoming lane with a hand out and no sign. Empty-handed. No hat. Just a person in the middle of the Mojave acting like this is a reasonable place to be.",
       "You have maybe four seconds before you're past them."
     ],
+    brief: [
+      "Someone is standing on the shoulder. Hand out, no sign.",
+      "You have maybe four seconds before you're past them."
+    ],
     choices: [
-      { text: "Pull over", sub: "Gut check — something feels off but they look harmless enough", type: "neutral", next: "sw_002a", deltas: { gut: +1 }, road: +2 },
-      { text: "Keep driving", sub: "Safe — none of your business what they're doing out here", type: "safe", next: "sw_003_drove", deltas: { nerve: +1 }, road: -1 },
-      { text: "Slow down, get a look, decide", sub: "Costs Nerve — what you see doesn't make it easier", type: "risky", next: "sw_002b", deltas: { nerve: -1 } }
+      { text: "Pull over", sub: "Gut check — something feels off but they look harmless enough", type: "neutral", next: "sw_002a", deltas: { gut: +1 }, road: +2, after: SW_RIDE },
+      { text: "Keep driving", sub: "Safe — none of your business what they're doing out here", type: "safe", next: "sw_003_drove", deltas: { nerve: +1 }, road: -1, after: SW_FLAT },
+      { text: "Slow down, get a look, decide", sub: "Costs Nerve — what you see doesn't make it easier", type: "risky", next: "sw_002b", deltas: { nerve: -1 },
+        after: ["You ease off the gas.", "They turn toward you as you slow. You get a better look than you wanted.", "Empty-handed. No hat. Just a person in the middle of the Mojave acting like this is a reasonable place to be.", "There is nothing wrong with their face. That's what stays with you. You were braced for something — desperation, vacancy, anger. Instead just a face. Waiting. Patient in a way that has nothing to do with hope."] }
     ]
   },
 
@@ -940,6 +979,12 @@ const NODES = {
       "'He'll catch up.'",
       "They're gone before you can ask who they meant."
     ],
+    brief: [
+      "Needles comes up faster than you expected. They say 'here' and you pull off without thinking.",
+      "They lean back through the open window.",
+      "'He'll catch up.'",
+      "They're gone before you can ask who they meant."
+    ],
     choices: [
       { text: "Sit with that for a minute", sub: "Nerve check — some things don't have good answers", type: "neutral", next: "sw_003", deltas: { tank: -4, nerve: +1, gut: +1 } },
       { text: "Get back on the highway", sub: "Safe — you've got miles to cover", type: "safe", next: "sw_003", deltas: { tank: -4 } }
@@ -958,9 +1003,13 @@ const NODES = {
       "Four seconds becomes eight. Becomes twelve.",
       "The highway behind you is empty in both directions."
     ],
+    brief: [
+      "Four seconds becomes eight. Becomes twelve.",
+      "The highway behind you is empty in both directions."
+    ],
     choices: [
-      { text: "Stop the car", sub: "You've come this far", type: "neutral", next: "sw_002a", road: +2 },
-      { text: "Accelerate", sub: "Safe — you've seen enough", type: "safe", next: "sw_003_drove", road: -1 }
+      { text: "Stop the car", sub: "You've come this far", type: "neutral", next: "sw_002a", road: +2, after: SW_RIDE },
+      { text: "Accelerate", sub: "Safe — you've seen enough", type: "safe", next: "sw_003_drove", road: -1, after: SW_FLAT }
     ]
   },
 
@@ -1008,8 +1057,14 @@ const NODES = {
       "The passenger seat still has their shape in it.",
       "The window is down on that side. You don't remember putting it down."
     ],
+    brief: [
+      "Needles is two blocks and a courthouse, and a pump with its prices painted on plywood.",
+      "The passenger seat still has their shape in it."
+    ],
+    after: ["The window is down on that side. You don't remember putting it down."],
     choices: [
-      { text: "Top off while you're stopped", sub: (s) => pumpSub(s, { rate: 0.26 }, "Cheaper than the interstate. You'd know that if you lived here."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.26 }, next: "sw_004" },
+      { text: "Top off while you're stopped", sub: (s) => pumpSub(s, { rate: 0.26 }, "Cheaper than the interstate. You'd know that if you lived here."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.26 }, next: "sw_004",
+        after: ["It's the first shade you've been under since Barstow."] },
       { text: "Check the seat where they were sitting", sub: "Gut check — people leave things. Not always on purpose.", type: "neutral", check: { stat: "gut", difficulty: 6 },
         success: { next: "sw_004", outcome: "found", deltas: { wallet: +12, gut: +1 }, flags: { hitchhiker_left_something: true } },
         failure: { next: "sw_004", outcome: "nothing", deltas: {} } },
@@ -1042,8 +1097,14 @@ const NODES = {
       "They don't, particularly.",
       "The mirror has been empty for an hour. You keep checking it anyway."
     ],
+    brief: [
+      "No town comes. How far to the next pump. How much is left. Whether those two numbers like each other.",
+      "They don't, particularly."
+    ],
+    after: ["The mirror has been empty for an hour. You keep checking it anyway."],
     choices: [
-      { text: "Make time while the road is empty", sub: "Costs Fuel — nobody out here to care how fast you go.", type: "risky", next: "sw_004", deltas: { tank: -12, nerve: +1 } },
+      { text: "Make time while the road is empty", sub: "Costs Fuel — nobody out here to care how fast you go.", type: "risky", next: "sw_004", deltas: { tank: -12, nerve: +1 },
+        after: ["The exits out here are numbered for roads that don't have names. The roads don't have anything on them either."] },
       { text: "Keep it steady", sub: "Safe — the needle drops slower when you're patient.", type: "safe", next: "sw_004", deltas: {} },
       { text: "Pull over and let the engine sit a minute", sub: "Gut check — costs time. You might notice something.", type: "neutral", check: { stat: "gut", difficulty: 6 },
         success: { next: "sw_004", deltas: { gut: +1, nerve: +1 } },
@@ -1068,8 +1129,13 @@ const NODES = {
       "There are no houses. Not behind them. Not anywhere you can see from the road.",
       "You pass them. A few miles later you think about them again."
     ],
+    brief: [
+      "The detour is a real road. Two lanes, no shoulder, no line down the middle.",
+      "Eleven mailboxes on one long post, all leaning the same direction. There are no houses."
+    ],
     choices: [
-      { text: "Stay on the county road", sub: "Safe — it's going the right direction. Probably.", type: "safe", next: "sw_007", deltas: {} },
+      { text: "Stay on the county road", sub: "Safe — it's going the right direction. Probably.", type: "safe", next: "sw_007", deltas: {},
+        after: ["You pass them. A few miles later you think about them again."] },
       { text: "Cut across on the section road", sub: "Gut check — saves fuel if you read it right. Costs if you don't.", type: "risky", check: { stat: "gut", difficulty: 6 },
         success: { next: "sw_007", outcome: "cut_across", deltas: { tank: +8, gut: +1 } },
         failure: { next: "sw_007", outcome: "got_lost", deltas: { tank: -14, gut: -1 }, flags: { detour_lost: true } } }
@@ -1100,8 +1166,13 @@ const NODES = {
       "There's a truck in the next lane. Been beside you twenty minutes, close enough to talk without raising your voice.",
       "The driver has his elbow out the window and the patience of a man paid by the hour."
     ],
+    brief: [
+      "It isn't a slowdown. It's a stop.",
+      "The trucker beside you has his elbow out the window and the patience of a man paid by the hour."
+    ],
     choices: [
-      { text: "Wait it out", sub: "Costs Fuel — idling burns it whether you're moving or not.", type: "safe", next: "sw_007", deltas: { tank: -10 } },
+      { text: "Wait it out", sub: "Costs Fuel — idling burns it whether you're moving or not.", type: "safe", next: "sw_007", deltas: { tank: -10 },
+        after: ["You move four car lengths and then you don't move for six minutes. The AC is the only thing working and it's working against you."] },
       { text: "Say something to the trucker", sub: "Nerve check — he knows this road better than you do.", type: "neutral", check: { stat: "nerve", difficulty: 6 }, road: +1,
         success: { next: "sw_007", outcome: "trucker", deltas: { tank: +14, nerve: +1 }, flags: { trucker_help: true } },
         failure: { next: "sw_007", outcome: "no_trucker", deltas: { tank: -10, nerve: -1 } } }
@@ -1142,8 +1213,19 @@ const NODES = {
       if (s.flags.elcamino_context_unlocked) base.push("He'll catch up, they said. Maybe this is what that meant.");
       return base;
     },
+    brief: (s) => {
+      const b = [
+        "The sign comes up fast.",
+        SW_SIGN.paint(['RATTLESNAKE FLATS', 'GAS &middot; COLD DRINKS', 'LAST STOP 47 MI']),
+        "'Card machine's down,' the attendant says through the sliding window. 'Cash only today.'",
+        "At the far pump an El Camino idles like it's been there a while. The driver hasn't moved."
+      ];
+      if (s.flags.elcamino_context_unlocked) b.push("He'll catch up, they said. Maybe this is what that meant.");
+      return b;
+    },
     choices: [
-      { text: "Pay and go", sub: (s) => pumpSub(s, { rate: 0.32 }, "Middle of nowhere, and he prices it that way."), type: "neutral", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.32 }, next: "sw_004a" },
+      { text: "Pay and go", sub: (s) => pumpSub(s, { rate: 0.32 }, "Middle of nowhere, and he prices it that way."), type: "neutral", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.32 }, next: "sw_004a",
+        after: ["Two pumps. A cinderblock building painted the color of old bone. A hand-painted thermometer on the wall reads 107. Somebody has drawn a face on the sun at the top.", "You start pumping. The numbers climb slow. You watch them the way you watch things you can't control."] },
       { text: "Ask the El Camino driver for help", sub: "Uncertain — Gut check. You don't know this person. If he says yes, he splits the tank with you.", type: "neutral", check: { stat: "gut", difficulty: 7 }, road: +1, success: { next: "sw_004b", pump: { rate: 0.16 }, deltas: { gut: +1 }, flags: { elcamino_approached: true } }, failure: { next: "sw_004c", pump: { rate: 0.32 }, deltas: { gut: -1 } } },
       // The card is dead and his machine is down. A terminal that can't phone home approves
       // on its own and bounces later — if you don't blink, that's a full tank for nothing.
@@ -1233,6 +1315,13 @@ const NODES = {
       base.push("He finally looks at you.", "'Road's long from here. I know a way that saves you nearly an hour and a bad decision.'", "He lets that sit.", "'Up to you.'");
       return base;
     },
+    brief: (s) => {
+      const b = ["A pull-off with no name. The same El Camino is already there, the driver leaning against the front quarter panel with his arms crossed."];
+      if (s.flags.elcamino_context_unlocked) b.push("He'll catch up. You decide not to do the math.");
+      if (s.flags.elcamino_witnessed_bluff) b.push("'Nice thing you did back there. With the card.'");
+      b.push("'Road's long from here. I know a way that saves you nearly an hour and a bad decision.'", "'Up to you.'");
+      return b;
+    },
     choices: [
       { text: "\"What's in it for you?\"", sub: "Nerve check — direct. He'll respect it or he won't.", type: "neutral", check: { stat: "nerve", difficulty: 6 }, success: { next: "sw_005a", deltas: { gut: +1 }, flags: { elcamino_trusted: true } }, failure: { next: "sw_005b", deltas: { nerve: -1 } } },
       { text: "\"Show me.\"", sub: "Gut check — you're trusting something you can't name.", type: "risky", check: { stat: "gut", difficulty: 5 }, success: { next: "sw_005a", deltas: { gut: +1 }, flags: { elcamino_trusted: true } }, failure: { next: "sw_005c", deltas: { tank: +30, gut: -1, nerve: -1 }, flags: { elcamino_debt: true } } },
@@ -1301,6 +1390,12 @@ const NODES = {
       "At an unmarked one, a pickup is parked with its tailgate down, facing the road. Somebody is sitting on it. From here you can't tell what, if anything, is on the tailgate beside him.",
       "You're close enough now that not deciding is also a decision."
     ],
+    brief: [
+      "Don't stop at the fruit stand.",
+      "At an unmarked pull-off, a pickup is parked with its tailgate down. Somebody is sitting on it.",
+      "You're close enough now that not deciding is also a decision."
+    ],
+    after: ["There's no fruit out here. There's creosote and rail line and the long pale nothing between them. Nothing grows here that anybody would sell."],
     choices: [
       { text: "Keep driving", sub: "You were told. You don't need to know why.", type: "safe", next: "sw_006", outcome: "drove_past", deltas: { gut: +1 } },
       { text: "Pull in", sub: "It's a man on a tailgate. That isn't a fruit stand. Probably.", type: "neutral", next: "sw_006", outcome: "pulled_in", deltas: { nerve: +1 }, flags: { stopped_on_cords_road: true } }
@@ -1331,6 +1426,11 @@ const NODES = {
       "You don't remember the weight of what you carried. You remember that it was heavier at one end.",
       "A rest area comes up on the right. Restrooms. Water. A sink."
     ],
+    brief: [
+      "Twenty miles on, there's a fine red dust worked into the creases of both palms. It's on the steering wheel now, in two faint prints.",
+      "A rest area comes up on the right. Restrooms. Water. A sink."
+    ],
+    after: ["You don't remember the weight of what you carried. You remember that it was heavier at one end."],
     choices: [
       { text: "Stop and wash your hands", sub: "Costs a few minutes. You'd like them back.", type: "safe", next: "sw_006", outcome: "washed", deltas: { nerve: +1 }, flags: { washed_hands: true } },
       { text: "Keep driving", sub: "Costs Nerve — you drive with it on you.", type: "neutral", next: "sw_006", outcome: "didnt_wash", deltas: { nerve: -1 } }
@@ -1354,6 +1454,12 @@ const NODES = {
     mile: 180,
     paywall: false,
     text: ["The sign is handwritten. That's the first thing wrong with it.", SW_SIGN.detour('DETOUR', ['ROAD WORK AHEAD', 'TAKE EXIT 131']), "Except the highway ahead looks fine. No cones. No trucks. Nothing.", "You slow down anyway.", "Exit 131 is a two-lane that goes south. The kind of road that has a name instead of a number. According to your phone — which has had one bar since Needles — it adds miles but avoids something called the Painted Flats construction zone.", "Your phone shows no construction zone.", "Behind you, nothing. Ahead, the highway runs straight and clear to the horizon.", "The exit is coming up."],
+    brief: [
+      "The sign is handwritten. That's the first thing wrong with it.",
+      SW_SIGN.detour('DETOUR', ['ROAD WORK AHEAD', 'TAKE EXIT 131']),
+      "The highway ahead looks fine. No cones. No trucks. Nothing.",
+      "The exit is coming up."
+    ],
     choices: [
       { text: "Take the detour", sub: "Costs time and miles — but something about the sign feels deliberate", type: "neutral", next: "sw_006a", deltas: { gut: +1 }, flags: {"took_detour":true} },
       { text: "Stay on the highway", sub: "Safe — no construction visible. Sign might be old.", type: "safe", next: "sw_006b", deltas: { tank: -16, nerve: -1 } },
@@ -1409,6 +1515,14 @@ const NODES = {
     textFn: (s) => s.flags.detour_lost
       ? ["The highway opens back up.", "The section road cost you most of an hour and the light shows it. The sandstone is already past amber, going dull. The shadows reach across both lanes.", "Your tank is where it is. Your wallet is where it is.", "Kingman is ahead. There's a gas station there, probably two, and a motel strip on the main drag that's been there since the highway was new.", "You do the math. It comes out an hour worse.", "The light isn't getting better any more. It's just going."]
       : ["The highway opens back up.", "Late afternoon light now. The kind that makes everything look better than it is. Sandstone going amber. Shadows getting long.", "Your tank is where it is. Your wallet is where it is.", "Kingman is ahead. There's a gas station there, probably two, and a motel strip on the main drag that's been there since the highway was new.", "You do the math.", "The light keeps getting better. The desert doesn't care what you're worried about."],
+    brief: (s) => [
+      s.flags.detour_lost ? "The section road cost you most of an hour and the light shows it." : "Late afternoon light now. Sandstone going amber.",
+      "Kingman is ahead. Gas, and a motel strip on the main drag.",
+      "Your tank is where it is. Your wallet is where it is."
+    ],
+    after: (s) => s.flags.detour_lost
+      ? ["The shadows reach across both lanes. The light isn't getting better any more. It's just going."]
+      : ["The light keeps getting better. The desert doesn't care what you're worried about."],
     choices: [
       { text: "Push straight through to Kingman", sub: "The road's clear. The tank is what it is.", type: "neutral", check: { stat: "tank", difficulty: 6 }, success: { next: "sw_007_kingman" }, failure: { next: "sw_007_stall", deltas: { tank: -14, nerve: -2 } } },
       { text: "Find somewhere to stop short", sub: "Easier on the tank. Something's out there, though.", type: "safe", next: "sw_007a" }
@@ -1430,8 +1544,13 @@ const NODES = {
     tags: ["money","night"],
     mile: 300, paywall: false,
     text: ["Kingman comes up in pieces. Gas stations first. Fast food signs. Motel vacancy signs humming against the dark.", "You pull into the Desert Wind because the sign says cheap and because cheap is a relative word when you are tired enough.", "The clerk tells you the price without looking away from the little TV behind the counter.", "You check your wallet before you answer."],
+    brief: [
+      "Kingman comes up in pieces. Motel vacancy signs humming against the dark.",
+      "The clerk at the Desert Wind tells you the price without looking away from the little TV behind the counter."
+    ],
     choices: [
-      { text: "Take a room at the Desert Wind", sub: "$30 for a bed, AC and a lock on the door. Doesn't put anything in the tank.", type: "safe", requires: {"walletMin":30}, next: "sw_008", deltas: { wallet: -30, nerve: +1 }, flags: {"stayed_roys":true,"stayed_desert_wind":true} },
+      { text: "Take a room at the Desert Wind", sub: "$30 for a bed, AC and a lock on the door. Doesn't put anything in the tank.", type: "safe", requires: {"walletMin":30}, next: "sw_008", deltas: { wallet: -30, nerve: +1 }, flags: {"stayed_roys":true,"stayed_desert_wind":true},
+        after: ["You take it because the sign says cheap, and cheap is a relative word when you are tired enough."] },
       { text: "Sleep in the car", sub: "Free. The only lock is the car's.", type: "neutral", next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} },
       { text: "Keep driving through the night", sub: "Risky — saves the room money and costs you the sleep.", type: "risky", check: { stat: "nerve", difficulty: 7 }, road: -2, success: { next: "sw_0105", deltas: { tank: -18, nerve: -3, gut: -2 }, flags: { drove_through_night: true } }, failure: { next: "death_night", deltas: { tank: -18, nerve: -3, gut: -2 } } },
       { text: "Buy gas, sleep in the car", sub: (s) => pumpSub(s, { rate: 0.30 }, "Town prices. The lot is lit all night and you will not sleep well."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.30 }, next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} }
@@ -1443,8 +1562,13 @@ const NODES = {
     tags: ["money","travel"],
     mile: 270, paywall: false,
     text: ["There's a place a few miles short of Kingman.", "A combination gas station and taxidermy shop — the sign makes this seem normal — called Roy's. The gas is more expensive than anywhere else and the man behind the counter doesn't look up when you come in.", "You fill what you need.", "Roy's has rooms out back. Cash a night. The sun is almost gone.", "Kingman can wait until morning."],
+    brief: [
+      "Roy's, a few miles short of Kingman. Gas, taxidermy, and rooms out back, cash a night. The sign makes this seem normal.",
+      "The sun is almost gone."
+    ],
     choices: [
-      { text: "Take a room at Roy's", sub: "$24 — a key and four walls. The pump will still be there in the morning, and it will still be expensive.", type: "safe", requires: {"walletMin":24}, next: "sw_008", deltas: { wallet: -24, nerve: +1 }, flags: {"stayed_roys":true} },
+      { text: "Take a room at Roy's", sub: "$24 — a key and four walls. The pump will still be there in the morning, and it will still be expensive.", type: "safe", requires: {"walletMin":24}, next: "sw_008", deltas: { wallet: -24, nerve: +1 }, flags: {"stayed_roys":true},
+        after: ["The man behind the counter doesn't look up. Kingman can wait until morning."] },
       { text: "Sleep in the car", sub: "Saves the Wallet. Roy doesn't care either way.", type: "neutral", next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} },
       { text: "Keep driving through the night", sub: "Risky — Kingman can wait, if you can.", type: "risky", check: { stat: "nerve", difficulty: 7 }, road: -2, success: { next: "sw_0105", deltas: { tank: -18, nerve: -3, gut: -2 }, flags: { drove_through_night: true } }, failure: { next: "death_night", deltas: { tank: -18, nerve: -3, gut: -2 } } },
       { text: "Buy gas, sleep in the car", sub: (s) => pumpSub(s, { rate: 0.34 }, "Roy's gas is the most expensive on this road. It is also here."), type: "safe", requires: pumpOpen, lockText: pumpClosed, pump: { rate: 0.34 }, next: "sw_008", deltas: { nerve: -2, gut: -1 }, flags: {"slept_car":true} }
@@ -3339,7 +3463,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2026-12-27.3';
+const BUILD = '2027-01-01.1';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3447,6 +3571,25 @@ function foldThrough(nodeId, node) {
   return c;
 }
 
+// ?setup=short (trial, 2027-01-01): a scene with a `brief` shows that instead of its full
+// setup, and the text it moved shows after you choose: the choice's (or roll arm's) `after`,
+// then its outcome, then the scene's own `after`. Without the flag nothing changes.
+const SETUP_SHORT = (typeof globalThis !== 'undefined' && globalThis.__SETUP_SHORT === true) ||
+  (typeof location !== 'undefined' && !!location && /[?&]setup=short\b/.test(location.search || ''));
+
+function setupText(node) {
+  if (SETUP_SHORT && node.brief) return typeof node.brief === 'function' ? node.brief(state) : node.brief;
+  return node.textFn ? node.textFn(state) : (node.text || []);
+}
+
+function movedAfter(node, choice, result, told) {
+  if (!SETUP_SHORT || !node) return told;
+  const read = (v) => (typeof v === 'function' ? v(state) : v) || [];
+  const out = read((choice.check && result.after) || choice.after).concat(told || [], read(node.after))
+    .map(p => p === '%%STASHED_ITEM%%' ? STASHED_ITEMS[Math.floor(Math.random() * STASHED_ITEMS.length)] : p);
+  return out.length ? out : told;
+}
+
 function loadNode(nodeId, lead) {
   if (nodeId === '__RESUME__') nodeId = state.strandReturn || R().strandFallback;
   // The stranding scenes are shared by every route. The shoulder is whichever road
@@ -3500,7 +3643,7 @@ function loadNode(nodeId, lead) {
     tagsEl.appendChild(span);
   });
 
-  let text = node.textFn ? node.textFn(state) : (node.text || []);
+  let text = setupText(node);
   const _car = lastCarLine(node);
   if (_car) text = text.concat([_car]);
   const _radio = radioLine(node, _drove);
@@ -3694,7 +3837,7 @@ function handleChoice(choice) {
 
   const currentNode = NODES[state.currentNode];
   const prose = result.outcome && currentNode && currentNode.outcomes && currentNode.outcomes[result.outcome];
-  const told = prose ? (typeof prose === 'function' ? prose(state) : prose) : null;
+  const told = movedAfter(currentNode, choice, result, prose ? (typeof prose === 'function' ? prose(state) : prose) : null);
   // A look, a fill, a word with somebody: you are still where you were.
   if (result.next && resolveSlot(result.next) === state.currentNode) { stayHere(told); return; }
   if (told && FLOW_FOLD) { loadNode(result.next, told); return; }
