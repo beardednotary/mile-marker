@@ -997,17 +997,18 @@ const NODES = {
       "You have maybe four seconds before you're past them."
     ],
     choices: [
-      { text: "Pull over", sub: "Gut check — something feels off but they look harmless enough", type: "neutral", next: "sw_002a", deltas: { gut: +1 }, road: +2, after: SW_RIDE },
+      { text: "Pull over", sub: "Something feels off, but they look harmless enough.", type: "neutral", next: "sw_002a", deltas: { gut: +1 }, road: +2, after: SW_RIDE },
       { text: "Keep driving", sub: "Safe — none of your business what they're doing out here", type: "safe", next: "sw_003_drove", deltas: { nerve: +1 }, road: -1, after: SW_FLAT },
       { text: "Slow down, get a look, decide", sub: "Costs Nerve — what you see doesn't make it easier", type: "risky", next: "sw_002b", deltas: { nerve: -1 },
         after: ["You ease off the gas.", "They turn toward you as you slow. You get a better look than you wanted.", "Empty-handed. No hat. Just a person in the middle of the Mojave acting like this is a reasonable place to be.", "There is nothing wrong with their face. That's what stays with you. You were braced for something — desperation, vacancy, anger. Instead just a face. Waiting. Patient in a way that has nothing to do with hope."] }
     ]
   },
 
+  // The ride is on this screen and it ends in Needles, where you choose: so this is Needles.
   sw_002a: {
-    location: "Mojave Desert — I-40 Eastbound",
+    location: "Needles, CA",
     tags: ["character","tension"],
-    mile: 40,
+    mile: 75,
     paywall: false,
     onLoad: (s) => { s.flags.hitchhiker_picked_up = true; s.flags.elcamino_context_unlocked = true; },
     text: [
@@ -1029,7 +1030,7 @@ const NODES = {
       "They're gone before you can ask who they meant."
     ],
     choices: [
-      { text: "Sit with that for a minute", sub: "Nerve check — some things don't have good answers", type: "neutral", next: "sw_003_needles", deltas: { tank: -4, nerve: +1, gut: +1 } },
+      { text: "Sit with that for a minute", sub: "Some things don't have good answers.", type: "neutral", next: "sw_003_needles", deltas: { tank: -4, nerve: +1, gut: +1 } },
       { text: "Let it go", sub: "Safe — who they meant is not your problem", type: "safe", next: "sw_003_needles", deltas: { tank: -4 } }
     ]
   },
@@ -3727,7 +3728,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2027-01-01.8';
+const BUILD = '2027-01-01.9';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
