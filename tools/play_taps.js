@@ -2,6 +2,7 @@
 // Records every screen's text and flags: leftover %% tokens, a paragraph shown twice on one
 // screen, an empty screen, or a screen with no way forward.
 //   node tools/play_taps.js <runs> <query> <transcript.txt> [shot-dir]
+// ROUTE=south|coast|hiline picks the road (default southwest); PAID=1 plays past the paywall.
 const fs = require('fs'), path = require('path'), os = require('os');
 const { spawn } = require('child_process');
 const [runs = '20', query = 'setup=short', outTxt = 'play.txt', shotDir = ''] = process.argv.slice(2);
@@ -34,9 +35,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const arch = archs[run % 3];
     await send('Page.navigate', { url: `http://127.0.0.1:8791/mile-marker-v2.html?play=${Date.now()}&${query}` });
     await wait(1500);
-    await ev(`(async () => { try { localStorage.clear(); } catch (e) {} showTravellers('southwest'); selectedArchetype = ${JSON.stringify(arch)}; startGame(); await new Promise(r => setTimeout(r, 500)); return 1; })()`);
+    await ev(`(async () => { try { localStorage.clear(); } catch (e) {} showTravellers(${JSON.stringify(process.env.ROUTE || 'southwest')}); selectedArchetype = ${JSON.stringify(arch)}; startGame(); ${process.env.PAID ? 'state.paid = true;' : ''} await new Promise(r => setTimeout(r, 500)); return 1; })()`);
     out.push(`\n======== run ${run + 1} (${arch}) ========`);
-    for (let step = 0; step < 60; step++) {
+    for (let step = 0; step < 150; step++) {
       // Skip the typing-in, then wait for the buttons.
       const scr = await ev(`(async () => {
         for (let i = 0; i < 40; i++) {
