@@ -130,8 +130,15 @@ const DEEP_SOUTH = {
       "Inside, the coffee is fresh because the clerk just made it for herself. She pours you one before you ask and says it's on the house, and looks at the pickup through the window while she says it.",
       "The radio behind the counter is on an AM station. A man reading something. Prices, or a schedule. You'd know the voice if you'd heard it before."
     ],
+    brief: [
+      "Memphis, before it's light. A pickup at the other pump with the driver's door standing open. Nobody has come back.",
+      "The clerk pours you a coffee on the house and looks at the pickup while she does it."
+    ],
+    after: [
+      "The radio behind the counter is on an AM station. A man reading something. Prices, or a schedule. You'd know the voice if you'd heard it before."
+    ],
     choices: [
-      { text: "Take the coffee and go", sub: "Free — she meant it. Small Gut.", type: "safe", next: "ds_002", deltas: { gut: +1 } },
+      { text: "Take the coffee and go", sub: "Free — she meant it. Small Gut.", after: ["Outside, the air is already something you could wring out."], type: "safe", next: "ds_002", deltas: { gut: +1 } },
       { text: "Buy a plate — whatever's under the lamp", sub: "Requires $6 — biscuits, something fried. Gut.", type: "neutral", requires: { walletMin: 6 }, next: "ds_002", deltas: { wallet: -6, gut: +2 } },
       { text: "Fill up before you leave the city", sub: (s) => pumpSub(s, { rate: 0.30 }, "City prices. The next pump is Clarksdale."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.30 }, next: "ds_002" },
       { text: "Ask about the pickup", sub: "Nerve check — it's none of your business. That's why you're asking.", type: "neutral", check: { stat: "nerve", difficulty: 5 }, road: +1,
@@ -164,6 +171,12 @@ const DEEP_SOUTH = {
       "A church comes up on the right. White, small, a sign out front with the changeable black letters.",
       DS_SIGN.marquee(['REVIVAL THIS WEEK', 'ALL WELCOME', 'EVEN YOU', ['TRAVELERS ESPECIALLY', 'small far']])
     ],
+    brief: [
+      "Highway 61 south of the city goes flat. Cotton on both sides.",
+      "A small white church comes up on the right, a sign out front with the changeable black letters.",
+      DS_SIGN.marquee(['REVIVAL THIS WEEK', 'ALL WELCOME', 'EVEN YOU', ['TRAVELERS ESPECIALLY', 'small far']])
+    ],
+    after: ["The heat here is wet. It doesn't come off the road at you. It's already in the car."],
     choices: [
       { text: "Slow down and read the rest", sub: "Gut check — there's a second line. Smaller.", type: "neutral", check: { stat: "gut", difficulty: 5 },
         success: { next: "ds_003", outcome: "read", deltas: { gut: +1 }, flags: { read_marquee: true } },
@@ -198,6 +211,11 @@ const DEEP_SOUTH = {
       DS_SIGN.cardboard(['MAPS', 'DIRECTIONS', 'LOCAL KNOWLEDGE']),
       "He's already looking at your plates when you pull in.",
       "'Mobile,' he says. Not a question. Then: 'You'll want to know about the bridge.'"
+    ],
+    brief: [
+      "Clarksdale. Three guitars welded to a pole at the crossroads of 61 and 49.",
+      DS_SIGN.cardboard(['MAPS', 'DIRECTIONS', 'LOCAL KNOWLEDGE']),
+      "A man at a folding table in the lot is already looking at your plates. 'Mobile,' he says. 'You'll want to know about the bridge.'"
     ],
     choices: [
       { text: "Sit down and hear him out", sub: "Nerve check — he wants something. You don't know what yet.", type: "neutral", check: { stat: "nerve", difficulty: 6 }, road: +1,
@@ -240,6 +258,10 @@ const DEEP_SOUTH = {
       "Sixty-one keeps on being 61. Forty-nine West goes down the middle of the Delta past the state farm.",
       "And there's a county road east of both of them that nobody's put a number on."
     ],
+    brief: [
+      "Two roads out of Clarksdale go where you're going: 61, or 49 West past the state farm.",
+      "And a county road east of both that nobody's put a number on."
+    ],
     choices: [
       { text: "Take the county road", sub: (s) => (s.flags.crossroads_talked || s.flags.bought_map) ? "The one he drew. Saves an hour, he said." : "You don't know anything about it. That's the appeal.", type: "risky", next: "ds_004a", flags: { took_his_road: true } },
       { text: "Stay on the numbered roads", sub: "Safe — 49 West. The state farm, then Greenville.", type: "safe", next: "ds_004b", flags: { stayed_numbered: true } }
@@ -261,6 +283,10 @@ const DEEP_SOUTH = {
       "A town comes up that isn't on your map or his. Two blocks. A post office with the flag up. A store.",
       "The sign at the town limit has been painted over. Whatever it was called, it isn't anymore."
     ],
+    brief: [
+      "Cotton to the edge of the pavement, high enough that you're driving in a trench.",
+      "A town that isn't on your map. A post office, a store. The sign at the town limit has been painted over."
+    ],
     choices: [
       { text: "Stop at the store", sub: "There's a pump. There's a man. One of those you need.", type: "neutral", next: "ds_004a2" },
       { text: "Drive through", sub: "Safe — it's two blocks. You'll be out of it before you've decided.", type: "safe", next: "ds_004a3" }
@@ -278,12 +304,16 @@ const DEEP_SOUTH = {
       "You did. There's no window on that side.",
       "'Most people come in from the west,' he says, to the crossword."
     ],
+    brief: [
+      "The man behind the counter is doing a crossword. He doesn't look up. 'You came in from the west.'",
+      "There's no window on that side."
+    ],
     choices: [
-      { text: "Buy gas", sub: (s) => pumpSub(s, { rate: 0.22 }, "The price isn't posted. He tells you after, and it is what he says it is."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.22 }, next: "ds_004a3" },
+      { text: "Buy gas", sub: (s) => pumpSub(s, { rate: 0.22 }, "The price isn't posted. He tells you after, and it is what he says it is."), after: ["'Most people come in from the west,' he says, to the crossword."], type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.22 }, next: "ds_004a3" },
       { text: "Ask how far to 61", sub: "Nerve check — he'll answer. Whether it's an answer is another thing.", type: "neutral", check: { stat: "nerve", difficulty: 6 },
         success: { next: "ds_004a3", outcome: "told", deltas: { gut: +1, nerve: +1 }, flags: { store_directions: true } },
         failure: { next: "ds_004a3", outcome: "not_told", deltas: { nerve: -2 } } },
-      { text: "Leave", sub: "The screen door announces you on the way out too.", type: "neutral", next: "ds_004a3" }
+      { text: "Leave", sub: "The screen door announces you on the way out too.", after: ["'Most people come in from the west,' he says, to the crossword."], type: "neutral", next: "ds_004a3" }
     ],
     outcomes: {
       told: [
@@ -313,6 +343,12 @@ const DEEP_SOUTH = {
       );
       return base;
     },
+    brief: (s) => [
+      s.flags.store_directions ? "The county road finds 61 again at a cotton gin, left at the gin, exactly where a man doing a crossword said it would."
+        : (s.flags.crossroads_talked || s.flags.bought_map) ? "The county road finds 61 again at a cotton gin, near where a man at a card table drew it in ballpoint."
+        : "The county road finds 61 again at a cotton gin. You didn't know it would. It just does.",
+      "The mirror has cotton in it and nothing else."
+    ],
     choices: [
       { text: "Gas at the gin", sub: (s) => pumpSub(s, { rate: 0.24 }, "One pump, a Coke machine, nobody."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.24 }, next: "ds_005" },
       { text: "South on 61", sub: "Greenville. A meal. The river after that.", type: "neutral", next: "ds_005" }
@@ -337,6 +373,14 @@ const DEEP_SOUTH = {
       base.push(s.carried?.hitchhiker_picked_up ? "You weren't going to. Not again." : "You weren't going to.");
       return base;
     },
+    brief: (s) => [
+      "Forty-nine West runs down the Delta with the state penitentiary on the right for eleven miles.",
+      DS_SIGN.white(['DO NOT PICK UP', 'HITCHHIKERS']),
+      s.carried?.hitchhiker_picked_up ? "You weren't going to. Not again." : "You weren't going to."
+    ],
+    after: [
+      "Parchman. You know the name from songs. From the road it's fields, and a fence a long way back, and men in the fields who don't look up because they've seen a car."
+    ],
     choices: [
       { text: "Keep it at the limit", sub: "Safe — eleven miles of fence. Nobody's in a hurry here.", type: "safe", next: "ds_004b2" },
       { text: "Get through it fast", sub: "Costs Fuel — you'd rather be past this.", type: "risky", next: "ds_004b2", deltas: { tank: -8, nerve: +1 } }
@@ -353,6 +397,11 @@ const DEEP_SOUTH = {
       "He waves you down. No badge you can see. No light bar on the car.",
       "'Road's out ahead,' he says. 'Bridge.' He points east. 'Go around.'",
       "There's no water on the map for the next thirty miles."
+    ],
+    brief: [
+      "A car angled at a crossroads. A man in a vest beside it with a flashlight, in full day.",
+      "'Road's out ahead,' he says. 'Bridge. Go around.'",
+      "There's no water on the map for thirty miles."
     ],
     choices: [
       { text: "Do what he says", sub: "Safe — costs Fuel. Whoever he is, he's the one with the flashlight.", type: "safe", next: "ds_004b3", deltas: { tank: -10 }, flags: { went_around: true } },
@@ -384,6 +433,10 @@ const DEEP_SOUTH = {
       "The Delta is the same in every direction and you have been in it for four hours.",
       "You did not save an hour. You're not sure anybody does."
     ],
+    brief: [
+      "Forty-nine finds 61 at a town with a water tower and a Sonic.",
+      "You did not save an hour. You're not sure anybody does."
+    ],
     choices: [
       { text: "Gas by the Sonic", sub: (s) => pumpSub(s, { rate: 0.24 }, "Kids in the lot in a truck, going nowhere."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.24 }, next: "ds_005" },
       { text: "South on 61", sub: "Greenville. A meal. The river after that.", type: "neutral", next: "ds_005" }
@@ -405,6 +458,11 @@ const DEEP_SOUTH = {
       "When you go to pay, she says it's been taken care of.",
       "You ask by who. She tips her head at the door. There's a man getting into a sedan in the lot. Gray hair, short-sleeved dress shirt, the kind of tie a man wears to something. He doesn't look back.",
       "'He said you looked like you were going a long way,' she says."
+    ],
+    brief: [
+      "Greenville. A diner on the highway. When you go to pay, the waitress says it's been taken care of.",
+      "She tips her head at the lot: a gray-haired man in a short-sleeved dress shirt and a tie, getting into a sedan.",
+      "'He said you looked like you were going a long way.'"
     ],
     choices: [
       { text: "Let it stand", sub: "It's a meal. Somebody bought it. That's allowed.", type: "neutral", next: "ds_005b", outcome: "stood", deltas: { gut: +1 }, flags: { check_accepted: true } },
@@ -444,8 +502,15 @@ const DEEP_SOUTH = {
       "There's a station at the bottom of the hill before the town proper. Two pumps. A man hosing the concrete for no reason you can see.",
       "Past it the road climbs, and past that is the river, and past that is the other state."
     ],
+    brief: [
+      "The ground starts to rise, and Vicksburg is on top of it.",
+      "A station at the bottom of the hill, two pumps. Past it the road climbs to the river."
+    ],
+    after: [
+      "Sixty-one drops out of the Delta at Vicksburg like it's been let go of. Bluffs. Trees. The first hill in two hundred miles, and the river under it, wider than it has any business being."
+    ],
     choices: [
-      { text: "Fill up here", sub: (s) => pumpSub(s, { rate: 0.26 }, "Last pump you know about for a while. The bluffs eat fuel."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.26 }, next: "ds_006" },
+      { text: "Fill up here", sub: (s) => pumpSub(s, { rate: 0.26 }, "Last pump you know about for a while. The bluffs eat fuel."), after: ["A man is hosing the concrete for no reason you can see."], type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.26 }, next: "ds_006" },
       { text: "Straight up to the bridge", sub: "Safe — costs nothing now. Might cost something later.", type: "safe", next: "ds_006" }
     ]
   },
@@ -477,6 +542,16 @@ const DEEP_SOUTH = {
       if (s.carried?.elcamino_debt) base.push("He lifts two fingers off his knee. That's all. It's more than he's given anybody.");
       base.push("He isn't going to wave you down. That isn't what he does.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["At the far end of the bridge, a pull-off with a historical marker and one car in it."];
+      if (s.flags.took_his_road) b.push("There's red dust up the sills of your car that there wasn't in Clarksdale.");
+      else if (s.flags.stayed_numbered) b.push("You came the numbered roads the whole way, and you would do it again.");
+      b.push(s.carried?.knows_cord_name ? "You know the shape of him before you know the car." : "An El Camino. Dark. Dusty in a way that doesn't match the weather here.");
+      b.push("He's sitting on the hood with his back to the river.");
+      if (s.carried?.elcamino_debt) b.push("He lifts two fingers off his knee. It's more than he's given anybody.");
+      b.push("He isn't going to wave you down.");
+      return b;
     },
     choices: [
       { text: "Pull in", sub: "He's not going anywhere. That's the whole reason to.", type: "neutral", next: "ds_006a" },
@@ -522,8 +597,16 @@ const DEEP_SOUTH = {
       "A porch light comes on.",
       "A woman on the porch. Seventy, maybe. Housecoat. She says, 'You're the one from Memphis,' and you don't know how she'd know that and she doesn't say, and she says there's a room, and she says it the way you'd say the sky is blue."
     ],
+    brief: [
+      "Natchez, after dark. Both gas stations closed.",
+      "A porch light comes on. A woman in a housecoat, seventy maybe. 'You're the one from Memphis,' she says, and says there's a room, the way you'd say the sky is blue."
+    ],
     choices: [
-      { text: "Go in", sub: "A room. A door that locks, probably. Costs a little Nerve to cross the porch.", type: "neutral", next: "ds_007a", deltas: { nerve: -1 }, flags: { stayed_natchez: true } },
+      { text: "Go in", sub: "A room. A door that locks, probably. Costs a little Nerve to cross the porch.", after: [
+          "Natchez is where the money stopped in 1860 and stayed, in the form of houses. Hers is bigger inside than the street let on, and the room is made up. Turned-down bed, a glass of water on the nightstand, a fan going.",
+          "Downstairs the table is set. Three places. Nobody comes for the third and she doesn't clear it.",
+          "She talks about the river, about a flood in a year you don't know, about a son. She doesn't say where the son is. You don't ask."
+        ], type: "neutral", next: "ds_007a", deltas: { nerve: -1 }, flags: { stayed_natchez: true } },
       { text: "Thank her and sleep in the car", sub: "Safe — you know what a car is.", type: "safe", next: "ds_007c", deltas: { gut: -1 }, flags: { slept_car_natchez: true } },
       { text: "Ask how she knew", sub: "Nerve check — she might tell you. You might wish she hadn't.", type: "risky", check: { stat: "nerve", difficulty: 7 },
         success: { next: "ds_007a", outcome: "plates", deltas: { nerve: +1 }, flags: { stayed_natchez: true } },
@@ -558,6 +641,12 @@ const DEEP_SOUTH = {
       ];
       if (s.carried?.saw_turnout) base.push("You've stood somewhere like that. Or you've stood there. You put it down and you pick it up again.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["After dinner she brings a shoebox of photographs. Roads, mostly. 'Pick one,' she says. 'Everybody who stays picks one.'",
+        "One of them is a two-lane on a grade, at night. A guardrail with something wired to it. Three somethings."];
+      if (s.carried?.saw_turnout) b.push("You've stood somewhere like that. Or you've stood there.");
+      return b;
     },
     choices: [
       { text: "Take the one with the guardrail", sub: "Costs Nerve — she'll see which one.", type: "neutral", next: "ds_008", outcome: "guardrail", deltas: { nerve: -1, gut: +1 }, flags: { took_photograph: true } },
@@ -614,6 +703,12 @@ const DEEP_SOUTH = {
       else if (s.flags.crossroads_talked) base.push("The man at the card table didn't mention this part. You're not sure that means anything.");
       return base;
     },
+    brief: (s) => {
+      const b = ["Ninety-eight leaves Natchez going east, and the pines close over it.", "Two ways to Hattiesburg: 98, which is the road, and a county route the map draws thinner."];
+      if (s.flags.cord_warned_pines) b.push("Don't cut it, he said.");
+      else if (s.flags.crossroads_talked) b.push("The man at the card table didn't mention this part.");
+      return b;
+    },
     choices: [
       { text: "Stay on 98", sub: "Safe — the road. Log trucks and no shoulder.", type: "safe", next: "ds_008a", flags: { stayed_98: true } },
       { text: "Cut south on the county route", sub: (s) => s.flags.cord_warned_pines ? "He said not to. It's a better road on the map." : "Thinner on the map. Maybe shorter. Maybe not.", type: "risky", next: "ds_008b", flags: { cut_pines: true } }
@@ -633,8 +728,14 @@ const DEEP_SOUTH = {
       "Log trucks. Every few minutes one comes the other way at sixty with the chains slapping, and the wind off it moves your car a foot toward the trees, and then it's gone and the pines close behind it like water.",
       "Forty miles of this. There's nothing to stop for because there is nothing."
     ],
+    brief: [
+      "The pines come to the edge of the pavement. No shoulder. Forty miles of this.",
+      "Every few minutes a log truck comes the other way at sixty, chains slapping."
+    ],
     choices: [
-      { text: "Hold the line", sub: "Safe — costs Nerve and a little Fuel. Brake, accelerate, brake. Every truck.", type: "safe", next: "ds_008a1", deltas: { nerve: -1, tank: -4 } },
+      { text: "Hold the line", sub: "Safe — costs Nerve and a little Fuel. Brake, accelerate, brake. Every truck.", after: [
+          "The wind off each one moves your car a foot toward the trees, and then it's gone and the pines close behind it like water."
+        ], type: "safe", next: "ds_008a1", deltas: { nerve: -1, tank: -4 } },
       { text: "Tuck in behind a log truck going your way", sub: "Gut check — let him break the wind. If you pick the right one.", type: "neutral", check: { stat: "gut", difficulty: 6 },
         success: { next: "ds_008a1", outcome: "drafted", deltas: { tank: +6, gut: +1 } },
         failure: { next: "ds_008a2", outcome: "bark", deltas: { tank: -4, nerve: -2 } } }
@@ -659,6 +760,10 @@ const DEEP_SOUTH = {
       "A town. Bude. One light, a store, a mill that isn't running.",
       "The store has gas. The price is on a board, in chalk.",
       "There's a man on the bench out front with a dog. The dog looks at you. The man doesn't."
+    ],
+    brief: [
+      "Bude. One light, and a store with the gas price chalked on a board.",
+      "A man on the bench out front with a dog. The dog looks at you. The man doesn't."
     ],
     choices: [
       { text: "Gas", sub: (s) => pumpSub(s, { rate: 0.24 }, "Chalk prices. Last pump before Hattiesburg that you can be sure of."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.24 }, next: "ds_008a3" },
@@ -708,6 +813,10 @@ const DEEP_SOUTH = {
       "It goes south when Hattiesburg is east. The map said it swings back. The map was drawn by somebody.",
       "Twenty miles, and it hasn't swung."
     ],
+    brief: [
+      "The county route is the better road. That's the first thing wrong with it.",
+      "It goes south when Hattiesburg is east. Twenty miles, and it hasn't swung."
+    ],
     choices: [
       { text: "Trust the map", sub: "It has got to turn sometime. The county route is the shorter way if the map is telling the truth.", type: "neutral", next: "ds_008c" },
       { text: "Turn around now", sub: "Safe — costs Fuel twice. Back to 98 with nothing to show.", type: "safe", next: "ds_008a", deltas: { tank: -10 }, flags: { turned_back_pines: true } }
@@ -731,6 +840,11 @@ const DEEP_SOUTH = {
       base.push("The road picks up again on the far side of the lot. East, finally.");
       return base;
     },
+    brief: (s) => [
+      "The road turns around a church. The lot is paved and lit for two hundred cars, and there's nobody.",
+      "The sign out front says what the one on 61 said, three hundred miles ago.",
+      s.flags.read_marquee ? "TRAVELERS ESPECIALLY. Then, under that: WE KNOW THE WAY." : "ALL WELCOME — EVEN YOU. Then, under that: WE KNOW THE WAY."
+    ],
     choices: [
       { text: "Drive through the lot", sub: "It's a parking lot. Costs a little Gut to say that and mean it.", type: "neutral", next: "ds_008b3", deltas: { gut: -1 }, flags: { drove_the_lot: true } },
       { text: "Go around on the grass", sub: "Costs Fuel — the long way around two hundred empty spaces.", type: "safe", next: "ds_008b3", deltas: { tank: -3, nerve: +1 } }
@@ -776,6 +890,12 @@ const DEEP_SOUTH = {
         base.push("You already turned around once today. You know what turning around costs now, which is the problem with knowing things.");
       base.push("He doesn't wave you on and he doesn't wave you off. He just sits there with the engine running.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["The road goes down into trees, and forty yards of it is under water. Flat, brown, still.", "Four inches or four feet. It looks the same either way."];
+      if (s.flags.turned_back_pines) b.push("You already turned around once today.");
+      b.push("A man on a tractor in the yard off to the right has stopped to watch you decide.");
+      return b;
     },
     choices: [
       { text: "Pay him to pull you through", sub: "Requires $20 — he's done it before. The chain is already on the drawbar.", type: "safe", requires: { walletMin: 20 }, next: "ds_008b2", outcome: "tractor", road: +1, deltas: { wallet: -20, nerve: +1, tank: +12 }, flags: { paid_the_tractor: true } },
@@ -851,11 +971,17 @@ const DEEP_SOUTH = {
       );
       return base;
     },
+    brief: (s) => {
+      const b = ["Smoke across both lanes. They've been burning the understory, and your headlights go solid thirty feet out."];
+      if (s.flags.turned_back_pines) b.push("Second time tonight the road has told you it would rather you didn't.");
+      b.push("A pickup is stopped on the pavement ahead, flashers going.", "The motel in Lumberton is eleven miles back.");
+      return b;
+    },
     choices: [
       // The safe option is the one that costs money. That is the whole point of it.
       { text: "Turn back for the motel in Lumberton", sub: "Requires $22 — eleven miles the wrong way, a bed, and the smoke will have lifted by six.", type: "safe", requires: { walletMin: 22 }, next: "ds_008a2", outcome: "motel", deltas: { wallet: -22, nerve: +1, tank: -6 }, flags: { lumberton_motel: true } },
       { text: "Pull in behind him and wait it out", sub: "Free, and it costs most of a tank — you are not sitting in that with the windows down.", type: "neutral", next: "ds_008a2", outcome: "waited", deltas: { tank: -20, gut: -1 }, flags: { waited_the_burn: true } },
-      { text: "Go through it", sub: "Nerve check — twenty miles an hour, hazards on, and whatever is stopped in there is stopped in there.", type: "risky", check: { stat: "nerve", difficulty: 7 }, road: -1,
+      { text: "Go through it", sub: "Nerve check — twenty miles an hour, hazards on, and whatever is stopped in there is stopped in there.", after: ["Green smoke, wet and resinous, the smell of something burning that did not want to."], type: "risky", check: { stat: "nerve", difficulty: 7 }, road: -1,
         success: { next: "ds_008a2", outcome: "through", deltas: { nerve: +2, gut: +1 } },
         failure: { next: "ds_008a2", outcome: "hit_it", deltas: { nerve: -3, gut: -2 }, strand: true, strandReturn: "ds_008a2" } }
     ],
@@ -913,9 +1039,20 @@ const DEEP_SOUTH = {
       base.push("It's a revival. That's all it is. There are a hundred of these a summer down here.");
       return base;
     },
+    brief: (s) => {
+      const b = ["Past Columbia, a tent in a field, lit from inside. Cars on the grass in rows. A lot of people singing who know the words.", "A boy at the gate with a flashlight is waving cars in."];
+      if (s.flags.bude_warned) b.push("Don't stop, the man said. The dog agreed.");
+      if (s.flags.cut_pines && s.flags.paid_the_tractor) b.push("The boy looks at the water line on your car, and waves you in anyway.");
+      else if (s.flags.went_the_long_way) b.push("You came the long way round. Every car in that field got here before you did.");
+      else if (s.flags.cut_pines) b.push("There is pine straw in your wipers.");
+      else if (s.flags.lumberton_motel) b.push("You slept eleven miles back the wrong way and you're still early.");
+      else if (s.flags.waited_the_burn) b.push("You can still taste the smoke. The singing is the first clean thing since the county line.");
+      if (s.flags.drove_the_lot) b.push("It's the second church lot tonight, and this one has somebody glad to see you.");
+      return b;
+    },
     choices: [
       { text: "Pull in", sub: "The boy's waving. It'd be strange not to.", type: "neutral", next: "ds_009a", flags: { revival_stopped: true } },
-      { text: "Drive past", sub: "Safe — it's not for you. It said it was. It isn't.", type: "safe", next: "ds_010", outcome: "passed", flags: { revival_passed: true } }
+      { text: "Drive past", sub: "Safe — it's not for you. It said it was. It isn't.", after: ["It's a revival. That's all it is. There are a hundred of these a summer down here."], type: "safe", next: "ds_010", outcome: "passed", flags: { revival_passed: true } }
     ],
     outcomes: {
       passed: [
@@ -938,12 +1075,25 @@ const DEEP_SOUTH = {
       "A plate comes around.",
       "There's a bill on it. Folded once. It wasn't there when the plate started down the row, and nobody's looking at it, and nobody's looking at you."
     ],
+    brief: [
+      "You go in. Three hundred people and a preacher and a woman at a piano, and nobody turns.",
+      "A plate comes around. There's a bill on it, folded once. It wasn't there when the plate started down the row."
+    ],
     choices: [
       // The overshoot is the joke: you reach for five and the plate takes ten.
       // scaleToWallet caps it at what you have, and the receipt says so.
-      { text: "Put something in", sub: "Requires $5 — it'll be more than you meant.", type: "neutral", intentionalPrice: true, requires: { walletMin: 5 }, road: +1, next: "ds_010", outcome: "gave", deltas: { wallet: -10, gut: +1 }, flags: { gave_at_revival: true } },
-      { text: "Pass it on", sub: "Costs Nerve — three hundred people and you're the one who passed it.", type: "safe", next: "ds_010", outcome: "passed_plate", deltas: { nerve: -1 } },
-      { text: "Take what's on it", sub: "It was put there for somebody. Costs Gut to decide that's you.", type: "risky", road: -1, next: "ds_010", outcome: "took_it", deltas: { wallet: +15, gut: -1 }, flags: { took_from_plate: true } },
+      { text: "Put something in", sub: "Requires $5 — it'll be more than you meant.", after: [
+          "The preacher is on the road. What it takes from a man. How far a man can go before he's gone anywhere.",
+          "You've heard it. You can't place where."
+        ], type: "neutral", intentionalPrice: true, requires: { walletMin: 5 }, road: +1, next: "ds_010", outcome: "gave", deltas: { wallet: -10, gut: +1 }, flags: { gave_at_revival: true } },
+      { text: "Pass it on", sub: "Costs Nerve — three hundred people and you're the one who passed it.", after: [
+          "The preacher is on the road. What it takes from a man. How far a man can go before he's gone anywhere.",
+          "You've heard it. You can't place where."
+        ], type: "safe", next: "ds_010", outcome: "passed_plate", deltas: { nerve: -1 } },
+      { text: "Take what's on it", sub: "It was put there for somebody. Costs Gut to decide that's you.", after: [
+          "The preacher is on the road. What it takes from a man. How far a man can go before he's gone anywhere.",
+          "You've heard it. You can't place where."
+        ], type: "risky", road: -1, next: "ds_010", outcome: "took_it", deltas: { wallet: +15, gut: -1 }, flags: { took_from_plate: true } },
       { text: "Leave before it gets to you", sub: "Nerve check — the side of the tent is right there.", type: "neutral", check: { stat: "nerve", difficulty: 5 },
         success: { next: "ds_010", outcome: "slipped_out", deltas: { nerve: +1 } },
         failure: { next: "ds_010", outcome: "stood_up", deltas: { nerve: -2, gut: -1 } } }
@@ -991,8 +1141,13 @@ const DEEP_SOUTH = {
       base.push("The pines are quiet. Nothing goes by.");
       return base;
     },
+    brief: (s) => [
+      "Six miles on, the car pulls left. Rear driver's side, down to the rim.",
+      "A roofing nail. New. The head's still bright.",
+      s.flags.revival_stopped ? "You know where you picked it up. The grass lot." : "There's nowhere in fifty miles you've been that had a nail in it."
+    ],
     choices: [
-      { text: "Put the spare on", sub: "Free. It's a donut. Hattiesburg is thirty miles and you'll feel every one.", type: "safe", next: "ds_011", deltas: { nerve: -1 }, flags: { ds_on_donut: true } },
+      { text: "Put the spare on", sub: "Free. It's a donut. Hattiesburg is thirty miles and you'll feel every one.", after: ["The pines are quiet. Nothing goes by."], type: "safe", next: "ds_011", deltas: { nerve: -1 }, flags: { ds_on_donut: true } },
       { text: "Plug it — you've got a kit", sub: "Gut check — you've done this once. Maybe twice.", type: "neutral", check: { stat: "gut", difficulty: 6 },
         success: { next: "ds_011", outcome: "plugged", deltas: { gut: +1 } },
         failure: { next: "ds_011", outcome: "plug_failed", deltas: { tank: -6, nerve: -1 }, flags: { ds_on_donut: true } } },
@@ -1054,6 +1209,18 @@ const DEEP_SOUTH = {
       else if (r <= 0) base.push("'Card's declined,' he says, before you've handed it to him. He's looking at the reader. 'Cash only on three.'", "There's nothing wrong with three.");
       else base.push("'Three's open,' he says.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["Hattiesburg. The first real city since Memphis. Gas on the strip."];
+      if (s.flags.thanked_him) b.push("The man at the register is in a short-sleeved dress shirt and a tie. You shook this man's hand in Greenville.", "'Made it,' he says.");
+      else if (s.flags.check_refused) b.push("The man at the register is in a short-sleeved dress shirt and a tie. You wouldn't let him buy your lunch in Greenville.");
+      else b.push("The man at the register is in a short-sleeved dress shirt and a tie. He knows you. You are certain of that and of nothing else about him.");
+      b.push("His name tag says LOYCE.");
+      const r = s.road || 0;
+      if (r >= 3) b.push("'Reader on three's bad,' he says. 'Just tell me what you put in.'");
+      else if (r <= 0) b.push("'Card's declined,' he says, before you've handed it to him. 'Cash only on three.'", "There's nothing wrong with three.");
+      else b.push("'Three's open,' he says.");
+      return b;
     },
     choices: [
       { text: "Tell him what you put in", sub: (s) => pumpSub(s, { rate: 0.14 }, "You put in more than you say. He knows. He rings what you said."), type: "safe",
@@ -1134,7 +1301,7 @@ const DEEP_SOUTH = {
         "A green sign the same size, pointing the other way down a road just as wide.",
         "The thing about this part of the state is that all of it ends in water. Every road down here does. The map has no opinion about which one you take."
       ];
-      if (s.flags.loyce_spoke || s.flags.bude_warned)
+      if (s.flags.loyce_spoke || s.flags.bude_warned || s.flags.loyce_kind || s.flags.heard_of_the_river)
         base.push(s.flags.heard_of_the_river && !(s.flags.loyce_spoke || s.flags.bude_warned || s.flags.loyce_kind)
           ? "There's a third. 63 SOUTH, smaller sign, lower down the post. You would have gone straight past it if a man on the radio had not said the name twice, hours ago, in a list of rivers."
           : "There's a third. 63 SOUTH, smaller sign, lower down the post. You'd have gone past it if somebody hadn't said the name to you out loud.");
@@ -1143,6 +1310,17 @@ const DEEP_SOUTH = {
       base.push("The light behind you changes for nobody.");
       return base;
     },
+    brief: (s) => {
+      const b = [DS_SIGN.green('EAST 98', 'Mobile', 112), DS_SIGN.green('SOUTH 49', 'Gulfport'),
+        "Every road down here ends in water. The map has no opinion about which one you take."];
+      if (s.flags.loyce_spoke || s.flags.bude_warned || s.flags.loyce_kind || s.flags.heard_of_the_river)
+        b.push(s.flags.heard_of_the_river && !(s.flags.loyce_spoke || s.flags.bude_warned || s.flags.loyce_kind)
+          ? "There's a third. 63 SOUTH, lower down the post. A man on the radio said the name twice, hours ago, in a list of rivers."
+          : "There's a third. 63 SOUTH, lower down the post. Somebody said the name to you out loud.");
+      if (s.flags.stayed_natchez) b.push("The photocopied map in the door pocket has a biro line down it, and the line does not go to Mobile.");
+      return b;
+    },
+    after: ["The light behind you changes for nobody."],
     choices: [
       { text: "East on 98", sub: "Mobile. The city, the bay, the bridge across it. The road you were already on.", type: "neutral", next: "ds_012" },
       { text: "South on 63", sub: "Pascagoula. A shipyard town on a river with a story attached to it.", type: "neutral", showIf: (s) => !!(s.flags.loyce_spoke || s.flags.bude_warned || s.flags.loyce_kind || s.flags.heard_of_the_river), flags: { left_98: true }, next: "ds_p1" },
@@ -1172,6 +1350,13 @@ const DEEP_SOUTH = {
       base.push("That's the yard. They build ships there, at night, all night, and the glow off it is the brightest thing in the county.");
       return base;
     },
+    brief: (s) => {
+      const b = ["Sixty-three. Then the smell of the mill at Moss Point: sulphur and wet cardboard and something sweet underneath.",
+        "Further down, the sky over the trees goes a low sodium orange that doesn't move. That's the yard. They build ships there all night."];
+      if (s.flags.loyce_spoke) b.push("Loyce said the name like it was a place and not a story.");
+      return b;
+    },
+    after: ["People live in it. There are porches with people on them in it."],
     choices: [
       { text: "Pull over and look at it a while", sub: "Costs a little fuel idling. You have come a long way to look at an industrial light.", type: "safe", next: "ds_p2", outcome: "looked", deltas: { tank: -4, gut: +1 } },
       { text: "Keep going. You can smell the water now.", sub: "Salt, under the mill. It has been getting stronger for ten miles.", type: "neutral", next: "ds_p2" }
@@ -1205,11 +1390,21 @@ const DEEP_SOUTH = {
       "'I think there was people here before us,' he says, 'and something happened to 'em, and they told it the way you'd tell it.' He reels in two turns. 'That's about as far as I go with it.'",
       "The radio says something and he turns it down further, which you did not think was possible."
     ],
+    brief: [
+      "Past the river bridge, a man is fishing off the bank with two rods and a radio turned down to almost nothing.",
+      "'You hear that?' he says, without turning round. 'Singin' river. Summer evenings mostly. My daddy heard it.'"
+    ],
     choices: [
-      { text: "Stay until you hear it", sub: "Gut check — you have nowhere to be and eleven miles left. It is a sound or it is not.", type: "risky", check: { stat: "gut", difficulty: 6 }, road: +1,
+      { text: "Stay until you hear it", sub: "Gut check — you have nowhere to be and eleven miles left. It is a sound or it is not.", after: [
+          "You ask him what he thinks it is. He takes long enough that you think he is not going to answer.",
+          "'I think there was people here before us,' he says, 'and something happened to 'em, and they told it the way you'd tell it.' He reels in two turns. 'That's about as far as I go with it.'"
+        ], type: "risky", check: { stat: "gut", difficulty: 6 }, road: +1,
         success: { next: "ds_p3", outcome: "heard", deltas: { gut: +2, tank: -3 }, flags: { heard_the_river: true } },
         failure: { next: "ds_p3", outcome: "didnt_hear", deltas: { nerve: -1, tank: -3 } } },
-      { text: "Say goodnight and drive the last of it", sub: "He isn't selling it to you. That is most of why you believe him.", type: "safe", next: "ds_p3", outcome: "left_him" }
+      { text: "Say goodnight and drive the last of it", sub: "He isn't selling it to you. That is most of why you believe him.", after: [
+          "You ask him what he thinks it is. He takes long enough that you think he is not going to answer.",
+          "'I think there was people here before us,' he says, 'and something happened to 'em, and they told it the way you'd tell it.' He reels in two turns. 'That's about as far as I go with it.'"
+        ], type: "safe", next: "ds_p3", outcome: "left_him" }
     ],
     outcomes: {
       heard: [
@@ -1297,6 +1492,10 @@ const DEEP_SOUTH = {
       "The Pass. That's all it says.",
       "You have been following a stranger's pen for an hour and you have not once considered doing anything else."
     ],
+    brief: [
+      "Forty-nine south, then the national forest: forty minutes of your own headlights on pine trunks.",
+      "The biro line on the photocopied map doesn't go to Gulfport. It goes west along the coast, to one word in her hand. The Pass."
+    ],
     choices: [
       { text: "Follow the line", sub: "West at the water. She did not explain it and you did not ask.", type: "neutral", next: "ds_b2" },
       { text: "Stop in Gulfport instead — there's a city right there", sub: "Costs nothing but the line. You could be on a beach in fifteen minutes with a sign on it.", type: "safe", next: "ds_b2", outcome: "gulfport", deltas: { gut: -1 }, flags: { skipped_the_pass: true } }
@@ -1330,8 +1529,16 @@ const DEEP_SOUTH = {
       base.push("The water on your left has no edge to it at night. You can only tell where it is by where the dark stops having anything in it.");
       return base;
     },
+    brief: (s) => {
+      const b = ["The beach highway runs west with the Gulf on your left.",
+        "On your right, concrete front steps go up from the road to landings with nothing standing on them. Then a gap. Then more steps."];
+      if (s.flags.skipped_the_pass) b.push("You're twenty minutes later than you had to be, and glad of it.");
+      return b;
+    },
     choices: [
-      { text: "Keep west until the road runs out", sub: "It does run out. That is what she wrote down.", type: "neutral", next: "ds_b3" },
+      { text: "Keep west until the road runs out", sub: "It does run out. That is what she wrote down.", after: [
+          "Nobody has put up a sign about it. Everybody who lives here knows what it is, and the road is not in the business of explaining itself to you."
+        ], type: "neutral", next: "ds_b3" },
       { text: "Stop at one of the sets of steps", sub: "Costs Nerve. Nobody is going to mind and that is not why it is hard.", type: "risky", next: "ds_b3", outcome: "steps", road: +1, deltas: { nerve: -2, gut: +2 }, flags: { stopped_at_the_steps: true } }
     ],
     outcomes: {
@@ -1414,6 +1621,14 @@ const DEEP_SOUTH = {
       else if (s.flags.loyce_cold) base.push("Cash only on three, he said, with the reader working fine. You have been carrying that for sixty miles and it has not got any lighter.");
       base.push("Your tank is what it is. Your wallet is what it is. Fifty-seven miles, and a bay at the end of it with a bridge across.");
       return base;
+    },
+    brief: (s) => {
+      const b = ["The air turns to salt. Lucedale. A pump. A sign.", DS_SIGN.green(null, 'Mobile', 57)];
+      if (s.flags.loyce_spoke) b.push("Fill it here, Loyce said.");
+      else if (s.flags.loyce_kind) b.push("He rang it at about half and didn't look at the pump. He decided something about you and didn't say what.");
+      else if (s.flags.loyce_cold) b.push("Cash only on three, he said, with the reader working fine.");
+      b.push("Fifty-seven miles, and a bay at the end of it with a bridge across.");
+      return b;
     },
     choices: [
       { text: "Top off", sub: (s) => pumpSub(s, { rate: 0.28 }, "The last pump you can count on."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.28 }, next: "ds_013" },
