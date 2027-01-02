@@ -171,6 +171,19 @@ A debug build is confirmed building and running from this machine (see the end o
 
 ---
 
+## 1.0.4 (2027-01-02)
+
+- **App:** short setups before each choice on all four roads, with the rest of the scene after you
+  choose (commit 0d6c94a; prompted by the second r/interactivefiction comment). The DahVio Studios
+  opening after the launch screen (1705863, 56a461a). The Needles fixes on Route 1 (b2bb18c,
+  b291357). 1.0.3 was already approved, so a build numbered 1.0.3 was refused (ITMS 90062/90186).
+- **Metadata:** none.
+- **What's New (draft):**
+
+```
+Less reading before each choice. Scenes get to the decision sooner, and the rest of the scene comes after you've made it. Fixed a stop in Needles on the first road that could send you back into town after you'd left it. A new opening screen.
+```
+
 ## 1.0.3 (2026-12-28)
 
 - **App:** one-button screens and the Continue after a luck roll fold into the next decision
