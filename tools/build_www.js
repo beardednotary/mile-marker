@@ -61,6 +61,10 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
 const routes = [...html.matchAll(/<script src="routes\/([^"]+)"><\/script>/g)].map(m => m[1]);
 for (const r of routes) fs.copyFileSync(rel('routes', r), path.join(OUT, 'routes', r));
 
+// ── the launch picture the studio splash opens on (tools/make_launch.py) ─────
+fs.mkdirSync(path.join(OUT, 'art'), { recursive: true });
+fs.copyFileSync(rel('art', 'launch-dusk.jpg'), path.join(OUT, 'art', 'launch-dusk.jpg'));
+
 // ── the bridge ───────────────────────────────────────────────────────────────
 esbuild.buildSync({
   entryPoints: [rel('app', 'native-bridge.js')],
