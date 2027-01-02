@@ -31,6 +31,19 @@ node trace.js drifter smart 10   # ten careful Drifter runs, node by node
 guarded by an md5 of the file it was written against and will refuse to run again. They are
 here so the *why* of each change survives, not to be re-run.
 
+## The studio splash
+
+Every launch of the app opens on the DahVio Studios mark as a green guide sign at night
+(`STUDIO` in the script, CSS under `#studio`; `tools/patches/patch_studio_splash.js`). The DV and
+the name are the studio's own outlines (from rooftop-runner's `Splash.swift` and
+`DahVio-Wordmark.svg`), drawn as the sign's white legend, with panel seams across it, worn
+sheeting and grime, on two steel posts. Just as the native launch screen lifts, the unlit sign is
+barely there. Headlights sweep onto it from the left, hold, and leave to the right. Then the
+ground goes to day (the game's own 0.9 s) and the roads screen fades up. It runs about 4 s.
+A tap anywhere skips it and does nothing else. With Reduce Motion the sign shows lit and still
+for 2.2 s. It is app only: the web demo never shows it. `?studio=1` shows it in a browser and
+`?studio=0` skips it.
+
 ## Rules that the code enforces
 
 - Mechanics live on the choice object (`deltas`, `check`, `pump`, `requires`, `showIf`).
