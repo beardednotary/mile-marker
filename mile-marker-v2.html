@@ -1029,8 +1029,8 @@ const NODES = {
       "They're gone before you can ask who they meant."
     ],
     choices: [
-      { text: "Sit with that for a minute", sub: "Nerve check — some things don't have good answers", type: "neutral", next: "sw_003", deltas: { tank: -4, nerve: +1, gut: +1 } },
-      { text: "Get back on the highway", sub: "Safe — you've got miles to cover", type: "safe", next: "sw_003", deltas: { tank: -4 } }
+      { text: "Sit with that for a minute", sub: "Nerve check — some things don't have good answers", type: "neutral", next: "sw_003_needles", deltas: { tank: -4, nerve: +1, gut: +1 } },
+      { text: "Let it go", sub: "Safe — who they meant is not your problem", type: "safe", next: "sw_003_needles", deltas: { tank: -4 } }
     ]
   },
 
@@ -1070,6 +1070,8 @@ const NODES = {
     ]
   },
 
+  // Nothing leads here since 2027-01-01.8: you are already in Needles when they get out, so
+  // sw_002a goes straight to the pump. Kept so a game saved on this screen still resumes.
   sw_003: {
     location: "Mojave Desert — I-40 Eastbound",
     tags: ["travel"],
@@ -3725,7 +3727,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2027-01-01.7';
+const BUILD = '2027-01-01.8';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
