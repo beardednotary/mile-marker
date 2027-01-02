@@ -5,7 +5,7 @@
 // ROUTE=south|coast|hiline picks the road (default southwest); PAID=1 plays past the paywall.
 const fs = require('fs'), path = require('path'), os = require('os');
 const { spawn } = require('child_process');
-const [runs = '20', query = 'setup=short', outTxt = 'play.txt', shotDir = ''] = process.argv.slice(2);
+const [runs = '20', query = 'studio=0', outTxt = 'play.txt', shotDir = ''] = process.argv.slice(2);
 const CHROME = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
 const PORT = 9533 + Math.floor(Math.random() * 200);

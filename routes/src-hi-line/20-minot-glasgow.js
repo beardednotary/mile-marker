@@ -28,6 +28,15 @@
       );
       return base;
     },
+    brief: (s) => {
+      const b = ["Minot is a strip of motels and pickup dealers with the river valley falling away behind it.",
+        HL_SIGN.led('7:12', '&minus;27&deg;F'),
+        "It has dropped five degrees since Fargo and the wind has not stopped once."];
+      if (s.flags.was_watched) b.push("You look in the mirror as you pull in. There is no white pickup. You look again in the motel lot.");
+      else if (s.flags.saw_silo) b.push("Somewhere back there in the dark, a fenced square with a light on a pole, and the wheat going right up to the wire.");
+      b.push("Every motel lot has a row of posts with outlets. A room comes with a post. The car spends the night on a cord or it spends the night running. Those are the two ways.");
+      return b;
+    },
     choices: [
       { text: "Fill up on the strip", sub: (s) => pumpSub(s, { rate: 0.26 }, "Air base prices. Williston is a hundred and twenty-five miles and costs more."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.26 }, next: "hl_009" },
       { text: "Take a room", sub: "Requires $24 — a bed, a shower, and a post to plug into.", type: "safe", requires: { walletMin: 24 }, next: "hl_010", deltas: { wallet: -24, gut: +1, nerve: +2 }, outcome: "room", flags: { slept_room_minot: true } },
@@ -36,7 +45,9 @@
         failure: { next: "hl_009", outcome: "shovel_no", deltas: { nerve: -1 }, flags: { asked_clerk: true } } },
       { text: "Sleep in the car with the engine running", sub: "Free, and not free — it burns fuel all night. You have a blanket and a candle.", type: "neutral", showIf: (s) => !!s.flags.winter_kit, next: "hl_010", deltas: { tank: -10, nerve: -1 }, outcome: "car" },
       { text: "Sleep in the car with the engine running", sub: "Free, and not free — it burns fuel all night, and you have nothing to put over you.", type: "neutral", showIf: (s) => !s.flags.winter_kit, next: "hl_010", deltas: { tank: -10, nerve: -1, gut: -2 }, outcome: "car" },
-      { text: "Keep going, tonight, to Williston", sub: "Gut check — a hundred and twenty-five miles of two-lane in the dark, with deer on it and ice under it.", type: "risky", check: { stat: "gut", difficulty: 6 },
+      { text: "Keep going, tonight, to Williston", sub: "Gut check — a hundred and twenty-five miles of two-lane in the dark, with deer on it and ice under it.", after: [
+          "On the way out there is a billboard that asks WHY NOT MINOT? Everybody in the state knows the rest of it. Freezin's the reason. They say it fondly."
+        ], type: "risky", check: { stat: "gut", difficulty: 6 },
         success: { next: "hl_012n", outcome: "night_ok", deltas: { nerve: -1 }, flags: { drove_night_nd: true } },
         failure: { next: "hl_012n", outcome: "night_bad", deltas: { nerve: -3, tank: -5 }, flags: { drove_night_nd: true, night_scare: true } } }
     ],
@@ -96,6 +107,18 @@
       );
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.shovelled) b.push("You wake in a room you shovelled for, with your shoulders reminding you.");
+      else if (s.flags.slept_room_minot) b.push("You wake under four blankets with the heater ticking. It takes a moment to work out what state this is.");
+      else b.push("You wake in the driver's seat with your neck wrong and frost ferns on the inside of every window. The engine ran all night to keep a parking place warm.");
+      b.push(s.flags.slept_room_minot
+        ? "The car has frost on the hood everywhere except a dark patch over the engine the size of a dinner plate. That is the block heater. It starts on the first turn."
+        : "Two of the pickups that were not plugged in last night have their hoods up, and a man is going from one to the other with a set of cables, patiently, like a doctor.");
+      b.push(HL_SIGN.led('7:40', '&minus;31&deg;F'),
+        "West of here the land stops being flat and starts to roll, and there is oil under it.");
+      return b;
+    },
     choices: [
       { text: "Fill up before the oil patch", sub: (s) => pumpSub(s, { rate: 0.26 }, "The last ordinary price for three hundred miles."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.26 }, next: "hl_010" },
       { text: "West", sub: "Safe — Stanley, then Williston.", type: "safe", next: "hl_011" }
@@ -114,10 +137,18 @@
       "The road changes. It has been a highway nobody was on. Now it is a highway everybody is on: water trucks, sand trucks, crude tankers, flatbeds with pipe, crew cabs with a rig company's name on the door, nose to tail in both directions at seventy, and the asphalt under them is broken into plates.",
       "Stanley has a station with a line at the pumps."
     ],
+    brief: [
+      "The first pump jack is a mile off the road, nodding. On the next rise there are four, and beside them a steel pipe twenty feet tall with a flame on top of it the size of a house.",
+      "The road is full now: water trucks, sand trucks, crude tankers, nose to tail in both directions at seventy, and the asphalt under them broken into plates. Stanley has a station with a line at the pumps."
+    ],
     choices: [
-      { text: "Wait in the line and fill up", sub: (s) => pumpSub(s, { rate: 0.30 }, "Oil-patch prices. It goes up again in Williston."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.30 }, next: "hl_012" },
+      { text: "Wait in the line and fill up", sub: (s) => pumpSub(s, { rate: 0.30 }, "Oil-patch prices. It goes up again in Williston."), after: [
+          "The flame burns in broad daylight. It burns all the time. It is the gas that comes up with the oil, which there is no pipe to carry and nobody will pay to truck, so they light it. From space this part of North Dakota is brighter than Minneapolis."
+        ], type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.30 }, next: "hl_012" },
       { text: "Pull onto an approach and watch a flare", sub: "Engine running — costs a little fuel. You can feel it on your face from the road.", type: "neutral", next: "hl_012", deltas: { tank: -2 }, outcome: "flare", flags: { watched_flare: true } },
-      { text: "Stay in the traffic", sub: "Safe — seventy, nose to tail, to Williston.", type: "safe", next: "hl_012" }
+      { text: "Stay in the traffic", sub: "Safe — seventy, nose to tail, to Williston.", after: [
+          "The flame burns in broad daylight. It burns all the time. It is the gas that comes up with the oil, which there is no pipe to carry and nobody will pay to truck, so they light it. From space this part of North Dakota is brighter than Minneapolis."
+        ], type: "safe", next: "hl_012" }
     ],
     outcomes: {
       flare: [
@@ -148,12 +179,24 @@
       base.push("At the truck stop a man in a hi-vis coat is standing beside a flatbed trailer loaded with boxes, looking at his phone and then at the boxes, with the particular face of somebody whose help did not show up.");
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.drove_night_nd) b.push("You slept four hours in a truck stop lot among two hundred idling diesels, and woke when the sun came through frost.");
+      else if (s.flags.watched_flare) b.push("One side of your face is still warm from the flare. The other side has not forgiven you.");
+      b.push("Williston looks like a town built in a hurry by people who were not planning to stay. Everything costs a third more than it did in Minot.");
+      if (hlBeen(s, 'coast')) b.push("You have paid this tax before, on a coast, for the view. Here it is for the oil, and there is no view.");
+      b.push("At the truck stop a man in a hi-vis coat is standing beside a flatbed loaded with boxes, with the particular face of somebody whose help did not show up.");
+      return b;
+    },
     choices: [
       { text: "Ask him if he needs the trailer unloaded", sub: "Nerve check — an hour of lifting in the cold. The patch pays cash and does not round down.", type: "neutral", showIf: (s) => !s.flags.asked_hotshot, check: { stat: "nerve", difficulty: 5 }, road: +1,
         success: { next: "hl_012", outcome: "unload", deltas: { wallet: +38, gut: -1, tank: -3 }, flags: { asked_hotshot: true, worked_patch: true } },
         failure: { next: "hl_012", outcome: "unload_slow", deltas: { wallet: +14, gut: -1, tank: -3 }, flags: { asked_hotshot: true, worked_patch: true } } },
       { text: "Fill up at boom prices", sub: (s) => pumpSub(s, { rate: 0.33 }, "The next pumps are across the line in Montana, and they are not cheaper."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.33 }, next: "hl_012" },
-      { text: "West, to the state line", sub: "Safe — eighteen miles to Montana.", type: "safe", next: "hl_013" }
+      { text: "West, to the state line", sub: "Safe — eighteen miles to Montana.", after: [
+          "Williston was a farm town, and then for some years it was the fastest-growing place in the country.",
+          "On the edge of town, where there were sugar beets, there are man camps: rows of white trailers behind chain-link, with a gate and a guard."
+        ], type: "safe", next: "hl_013" }
     ],
     outcomes: {
       unload: (s) => [
@@ -187,6 +230,14 @@
         HL_SIGN.white(['CARDTROL', '24 HR &middot; CARD ONLY', 'NO ATTENDANT'])
       );
       return base;
+    },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.night_scare) b.push("Your hands are still doing something on their own, a small fast shake, from the doe.");
+      b.push("At night the oil patch is on fire. Every rise for forty miles has a flame standing on it, and the underside of the cloud is orange, like the sky over a city, and there is no city.",
+        "The one thing lit in Williston is a row of pumps under a canopy with no building behind them, just a card reader on a post.",
+        HL_SIGN.white(['CARDTROL', '24 HR &middot; CARD ONLY', 'NO ATTENDANT']));
+      return b;
     },
     choices: [
       { text: "Put the gas card in the reader", sub: (s) => pumpSub(s, { rate: 0.28, fixed: true }, "The one card you have that still works is exactly this kind of card."), type: "neutral", requires: (s) => s.archetype === 'planner' && pumpOpen(s), lockText: (s) => s.archetype !== 'planner' ? "card only, no attendant — and what you have is cash" : pumpClosed(s), pump: { rate: 0.28, fixed: true }, next: "hl_012n" },
@@ -226,6 +277,25 @@
       base.push("You start counting them without deciding to. Everybody does.");
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.worked_patch) b.push("Your back is letting you know about a hundred and ten boxes of valve fittings.");
+      b.push("The sign for Montana is brown and wooden, and somebody shot it, twice, some time ago. It is an hour earlier here. You leave the clock wrong.",
+        "And then, on the shoulder, on the right: a white steel cross on a red post, about three feet high. No name on it. Then nothing for six miles. Then two together.",
+        "Montana marks the places. One cross for each person, where it happened.");
+      return b;
+    },
+    after: (s) => {
+      const b = [];
+      if (s.carried && s.carried.saw_turnout)
+        b.push("You have stood at crosses before, at a turnout on a grade in Arizona. Those were somebody's own. These are the state's, kept up by the Legion since the fifties, and they are all the same size.");
+      else if (s.carried && (s.carried.took_photograph || s.carried.took_other_photo))
+        b.push("The photograph in your visor has a guardrail in it with three things wired to the rail. This is the official version of that.");
+      b.push("You start counting them without deciding to. Everybody does.",
+        "The oil stopped at the line as if it had been told. The road is empty again, two lanes and the railroad, and the river somewhere to the south under ice. That is the Missouri. You are going to be beside it for two hundred miles, driving up it while it goes down.");
+      if (hlBeen(s, 'south')) b.push("It goes to Memphis. You have stood beside this same water, a long way down it, when it was brown and a mile wide and warm.");
+      return b;
+    },
     choices: [
       { text: "Stop at the two together", sub: "Engine running — costs a little fuel. They are on one post.", type: "neutral", next: "hl_014", deltas: { tank: -2 }, outcome: "crosses", flags: { stopped_crosses: true } },
       { text: "Keep counting from the car", sub: "Safe — Poplar is fifty miles.", type: "safe", next: "hl_014" }
@@ -260,6 +330,19 @@
       else
         base.push("Somebody added the last line afterwards. The pen is different.");
       return base;
+    },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.stopped_crosses) b.push("Eleven, since the line. You have not been trying to keep count and you know the number exactly.");
+      b.push("The reservation starts without a gate: a sign with the names of the two nations on it, Assiniboine and Sioux, and the same highway.",
+        "Poplar has a gas station with two pumps and an index card taped inside the glass of the door.",
+        HL_SIGN.card(['NEXT GAS<br>WOLF POINT 22 MI', 'AFTER 6 PM<br>CARDS ONLY'], 'WE MEAN IT'));
+      if (s.carried && s.carried.asked_card)
+        b.push("You have read this card before. Not this one. One in Oregon, in a different hand, with a last line added later in a different pen.");
+      else if (hlBeen(s, 'coast'))
+        b.push("There was a card like this in a door in Oregon. You drove past that one without asking.");
+      else b.push("Somebody added the last line afterwards. The pen is different.");
+      return b;
     },
     choices: [
       { text: "Fill up while there is somebody to take cash", sub: (s) => pumpSub(s, { rate: 0.31 }, "The card in the door is not an advertisement."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.31 }, next: "hl_014" },
@@ -296,8 +379,12 @@
       "You can hear it from the highway with the windows up. Not the game. The crowd: a noise that goes up, hangs, and comes down all at once.",
       "Admission is on a card table inside the door, with a cash box and a woman in a team jacket."
     ],
+    brief: [
+      "Wolf Point is full today. Every street near the high school is parked solid, engines running, and there is a banner on the gym: the district tournament.",
+      "You can hear the crowd from the highway with the windows up, a noise that goes up, hangs, and comes down all at once. Admission is at a card table inside the door."
+    ],
     choices: [
-      { text: "Pay and go in for a quarter", sub: "Requires $4 — it is seventy degrees in there and there is frybread at the concession. The car idles outside.", type: "neutral", requires: { walletMin: 4 }, next: "hl_016", deltas: { wallet: -4, gut: +1, nerve: +2, tank: -3 }, outcome: "game", flags: { saw_game: true, storm_told: true } },
+      { text: "Pay and go in for a quarter", sub: "Requires $4 — it is seventy degrees in there and there is frybread at the concession. The car idles outside.", after: ["Eight teams, boys and girls, games from nine in the morning until they are done."], type: "neutral", requires: { walletMin: 4 }, next: "hl_016", deltas: { wallet: -4, gut: +1, nerve: +2, tank: -3 }, outcome: "game", flags: { saw_game: true, storm_told: true } },
       { text: "Fill up on the highway", sub: (s) => pumpSub(s, { rate: 0.30 }, "Glasgow is fifty miles, and there is a gate on the way."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.30 }, next: "hl_015" },
       { text: "West", sub: "Safe — you can hear it. You do not need to see it.", type: "safe", next: "hl_016" }
     ],
@@ -343,13 +430,28 @@
       }
       return base;
     },
+    brief: (s) => {
+      const shut = hlStorm() === 1, b = [];
+      if (s.flags.saw_game) b.push("Your ears are still ringing from the gym. Out here there is only the wind, and it sounds thin after that.");
+      b.push("The gate at the west end of Wolf Point stands beside the highway, where the last house is.");
+      if (shut) b.push("It is down.",
+        HL_SIGN.closed('NO TRAVEL &middot; GROUND BLIZZARD'),
+        "Past it the road runs a quarter of a mile along the bench and goes into a white wall as flat-fronted as the side of a building. Above the wall the sky is blue.",
+        s.flags.storm_told ? "You were told. That does not open it." : "Nobody told you. You did not stop anywhere long enough to be told.",
+        "A stock truck and two cars are waiting. On the far side of the arm a state plow is parked with its wing up. Back in town the gym is still going.");
+      else b.push("It is up, and past it the road goes out along the bench above the river as clear as a ruled line.",
+        s.flags.storm_told ? "Not this one. Not today." : "You drive through the place where it would be.");
+      return b;
+    },
     choices: [
       { text: "Go back and wait it out at the tournament", sub: "Requires $4 — two more games. The car idles on the street with the others.", type: "neutral", showIf: () => hlStorm() === 1, requires: { walletMin: 4 }, next: "hl_017", deltas: { wallet: -4, nerve: +1, tank: -5 }, outcome: "gym", flags: { waited_gate: true } },
       { text: "Wait it out in the car", sub: "Engine running for three hours — costs fuel, and nothing else.", type: "neutral", showIf: () => hlStorm() === 1, next: "hl_017", deltas: { tank: -7, nerve: -1 }, outcome: "car", flags: { waited_gate: true } },
       { text: "Follow the plow when it goes", sub: "Gut check — keep its lights and you are through. Lose them and you are not.", type: "risky", showIf: () => hlStorm() === 1, check: { stat: "gut", difficulty: 5 },
         success: { next: "hl_017", outcome: "plow", deltas: { nerve: +1 }, flags: { followed_plow: true } },
         failure: { next: "hl_017", outcome: "plow_lost", deltas: { nerve: -2, tank: -6 }, flags: { followed_plow: true, lost_plow: true } } },
-      { text: "Go around the gate", sub: "Nerve check — the shoulder is wide enough. The gate is there for a reason.", type: "risky", showIf: () => hlStorm() === 1, road: -2, check: { stat: "nerve", difficulty: 7 },
+      { text: "Go around the gate", sub: "Nerve check — the shoulder is wide enough. The gate is there for a reason.", after: [
+          "There is a hawk in the blue above the wall. Underneath it, fifty feet deep, the snow of the whole county is travelling east."
+        ], type: "risky", showIf: () => hlStorm() === 1, road: -2, check: { stat: "nerve", difficulty: 7 },
         success: { next: "hl_017", outcome: "around", deltas: { nerve: -1 }, flags: { went_round_gate: true } },
         failure: { strand: true, strandReturn: "hl_017", flags: { went_round_gate: true, ditched_blizzard: true } } },
       { text: "West", sub: "Safe — the arm is up.", type: "safe", showIf: () => hlStorm() !== 1, next: "hl_017" }
@@ -403,13 +505,26 @@
       );
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.ditched_blizzard) b.push("You went round a gate into a ground blizzard and somebody had to come and get you out of the field. You are driving like a person carrying a full glass.");
+      else if (s.flags.lost_plow) b.push("For an hour back there you were parked in a highway lane inside a cloud. You are holding the wheel too hard.");
+      else if (hlStorm() === 1 && s.flags.followed_plow) b.push("You came through the white behind a plow, close enough to read its mud flaps.");
+      b.push("A newspaper once worked out that this was the town in the lower forty-eight furthest from everything. The town thought about being offended, and then put it on the sign.",
+        HL_SIGN.white(['WELCOME TO THE', 'MIDDLE OF NOWHERE', 'GLASGOW, MONTANA']),
+        "You have been driving towards that word for two days. Here it is, and it says middle.",
+        "An elevator with grain trucks at the scale. A bar on Front Street. A station on the highway.");
+      return b;
+    },
     choices: [
       { text: "Ask at the elevator if they need a hand at the pit", sub: "Nerve check — an hour on a grain shovel in the cold. Pays cash at the scale.", type: "neutral", showIf: (s) => !s.flags.asked_elevator, check: { stat: "nerve", difficulty: 4 }, road: +1,
         success: { next: "hl_017", outcome: "pit", deltas: { wallet: +28, gut: -1, tank: -3 }, flags: { asked_elevator: true, got_scale_ticket: true } },
         failure: { next: "hl_017", outcome: "pit_no", deltas: { nerve: -1 }, flags: { asked_elevator: true } } },
       { text: "Go into the bar on Front Street", sub: "Requires $3 — a beer you do not have to finish. The car idles at the kerb.", type: "neutral", showIf: (s) => !s.flags.saw_matches, requires: { walletMin: 3 }, next: "hl_017", deltas: { wallet: -3, nerve: +1, tank: -2 }, outcome: "bar", flags: { saw_matches: true } },
       { text: "Fill up in the middle of nowhere", sub: (s) => pumpSub(s, { rate: 0.30 }, "Malta is sixty-nine miles. Havre is a hundred and fifty-eight."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.30 }, next: "hl_017" },
-      { text: "West. It is only the middle.", sub: "Safe — the road goes on past the sign as if the sign were not there.", type: "safe", next: "hl_018" }
+      { text: "West. It is only the middle.", sub: "Safe — the road goes on past the sign as if the sign were not there.", after: [
+          "Glasgow was named by a railroad man who spun a globe and put his finger on it. So were most of the towns on this line. Malta. Havre. Harlem. Zurich. Inverness. Kremlin. There is hardly a place between here and the mountains that is named for itself."
+        ], type: "safe", next: "hl_018" }
     ],
     outcomes: {
       pit: (s) => [

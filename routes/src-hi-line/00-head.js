@@ -200,6 +200,15 @@ const HI_LINE = {
       );
       return base;
     },
+    brief: (s) => {
+      const b = ["The engine does not announce it. It just stops pulling. You get it onto the shoulder, and then there is the wind, which is the only thing running now."];
+      b.push(s.flags.winter_kit
+        ? "The candle in the coffee can is in the trunk with the blanket. You get both. One candle in a closed car is an astonishing thing."
+        : "You put on everything you own. It is not a great deal.");
+      b.push("A grain truck goes by eastbound and its brake lights come on. Out here they stop. It is not kindness, exactly. It is arithmetic: next time it is them.",
+        "He backs up a quarter of a mile with a can strapped behind the cab. 'Thirty,' he says, through two inches of window. 'It's a long way to more.'");
+      return b;
+    },
     choices: [
       { text: "Pay him the thirty", sub: "Requires $30 — he will pour it himself, with his back to the wind.", type: "safe", showIf: (s) => !!s.flags.winter_kit, requires: { walletMin: 30 }, next: "hl_strand_resume", outcome: "paid", deltas: { wallet: -30, tank: +30 } },
       { text: "Pay him the thirty", sub: "Requires $30 — he will pour it himself, with his back to the wind.", type: "safe", showIf: (s) => !s.flags.winter_kit, requires: { walletMin: 30 }, next: "hl_strand_resume", outcome: "paid", deltas: { wallet: -30, tank: +30, gut: -2 } },

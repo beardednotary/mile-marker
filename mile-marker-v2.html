@@ -11,7 +11,14 @@
 <meta name="theme-color" content="#006747">
 <meta name="robots" content="noindex, nofollow">
 <title>Mile Marker</title>
-<script>if (/[?&]studio=1\b/.test(location.search)) document.documentElement.classList.add('studio');</script>
+<script>(function () {
+  // The studio splash: every launch in the app (STUDIO decides there); on the web, the first page
+  // of a browser session, so a reload does not play it again. ?studio=1 always, ?studio=0 never.
+  var q = location.search, on = /[?&]studio=1\b/.test(q);
+  if (/[?&]studio=0\b/.test(q)) return;
+  if (!on) try { if (!sessionStorage.getItem('mm_studio')) { sessionStorage.setItem('mm_studio', '1'); on = true; } } catch (e) {}
+  if (on) document.documentElement.classList.add('studio');
+})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=VT323&family=Caveat:wght@500;700&family=Permanent+Marker&family=Nanum+Pen+Script&family=Reenie+Beanie&display=swap" rel="stylesheet">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -2945,12 +2952,13 @@ function nativeBridge() { return (typeof window !== 'undefined' && window.MMNati
 // The studio's splash, at every launch of the app: dusk, then a DahVio Studios guide sign at night.
 // It starts on the launch screen's own picture, so boot() waits for STUDIO.loaded before it lifts
 // the native splash, then calls STUDIO.go(). A tap skips it. With Reduce Motion it fades from dusk
-// to the lit sign, still, for 2.2 s. ?studio=1 shows it in a browser, ?studio=0 skips it.
+// to the lit sign, still, for 2.2 s. On the web it plays on the first page of a browser session
+// (the script in <head> decides, before anything paints). ?studio=1 always, ?studio=0 never.
 const STUDIO = (function studio() {
   const off = { go() {}, loaded: Promise.resolve() };
   if (typeof location === 'undefined' || typeof document === 'undefined' || !document.documentElement || typeof document.addEventListener !== 'function') return off;
   const q = location.search || '', root = document.documentElement;
-  if (/[?&]studio=0\b/.test(q) || !(root.classList.contains('app') || /[?&]studio=1\b/.test(q))) { root.classList.remove('studio'); return off; }
+  if (/[?&]studio=0\b/.test(q) || !(root.classList.contains('app') || root.classList.contains('studio') || /[?&]studio=1\b/.test(q))) { root.classList.remove('studio'); return off; }
   root.classList.add('studio');
   const MARK = 'M570 291H730Q823 291 866 351L760 593Q742 606 710 606H570Z M660 370H709C807 370 807 519 709 519H660Z M875 366L928 472L1010 291L1132 291L973 606L883 606L823 484Z';
   const NAME = [
@@ -3717,7 +3725,7 @@ function motionReduced() {
   try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; }
 }
 // Bump this on every build that goes to testers, so "which one did you play?" has an answer.
-const BUILD = '2027-01-01.6';
+const BUILD = '2027-01-01.7';
 
 function startRadioTicker(block, tries) {
   if (block.dataset.started) return;
@@ -3825,11 +3833,13 @@ function foldThrough(nodeId, node) {
   return c;
 }
 
-// ?setup=short (trial, 2027-01-01): a scene with a `brief` shows that instead of its full
-// setup, and the text it moved shows after you choose: the choice's (or roll arm's) `after`,
-// then its outcome, then the scene's own `after`. Without the flag nothing changes.
+// Short setups (2027-01-01): a scene with a `brief` shows that instead of its full setup, and
+// the text it moved shows after you choose: the choice's (or roll arm's) `after`, then its
+// outcome, then the scene's own `after`. With ?setup=long nothing of this runs.
+// On by default since 2027-01-01 (build .7); ?setup=long plays the full text. Off in the node
+// harness, which has no location, unless it sets __SETUP_SHORT.
 const SETUP_SHORT = (typeof globalThis !== 'undefined' && globalThis.__SETUP_SHORT === true) ||
-  (typeof location !== 'undefined' && !!location && /[?&]setup=short\b/.test(location.search || ''));
+  (typeof location !== 'undefined' && !!location && !/[?&]setup=long\b/.test(location.search || ''));
 
 function setupText(node) {
   if (SETUP_SHORT && node.brief) return typeof node.brief === 'function' ? node.brief(state) : node.brief;
@@ -3912,7 +3922,9 @@ function loadNode(nodeId, lead) {
   // Take the only way out the way handleChoice would, and carry this scene's text forward.
   const _pass = foldThrough(nodeId, node);
   if (_pass) {
-    const carried = (lead || []).concat(text.filter(p => !(typeof p === 'string' && p.indexOf('%%RADIO%%') === 0)));
+    // ?setup=short: what the scene moved onto its one way out is said on the way out, here too.
+    const carried = (lead || []).concat(text.filter(p => !(typeof p === 'string' && p.indexOf('%%RADIO%%') === 0)),
+      movedAfter(node, _pass, {}, null) || []);
     applyFlags(_pass.flags);
     if (_pass.road) state.road = Math.max(-8, Math.min(8, (state.road || 0) + _pass.road));
     const before = (state.lastEffects || []).slice();

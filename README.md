@@ -51,8 +51,10 @@ and `patch_studio_dusk.js`).
   5.5 s in all.
 
 A tap anywhere skips it and does nothing else. With Reduce Motion it fades from dusk to the lit
-sign, still. It is app only: the web demo never shows it. `?studio=1` shows it in a browser and
-`?studio=0` skips it.
+sign, still. The app plays it at every launch. The web demo plays it on the first page of a browser
+session (a reload does not replay it; the script at the top of `<head>` decides, before anything
+paints), so `art/launch-dusk.jpg` has to be deployed next to the page. `?studio=1` always shows it
+and `?studio=0` skips it.
 
 ## Rules that the code enforces
 

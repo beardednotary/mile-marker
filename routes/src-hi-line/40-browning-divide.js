@@ -28,12 +28,27 @@
       base.push("Across the lot a man is trying to get a tarp over a load of fence posts on a flatbed, alone, and the wind is taking the tarp away from him every time he gets a corner down.");
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.ditched_blizzard) b.push("You went round the last gate and the wind took the car, and you were got out of it by people who did not ask why. You have not got much left to be frightened with.");
+      else if (s.flags.lost_plow) b.push("Your forearms ache from thirty-four miles of holding the wheel a quarter turn into the wind.");
+      b.push("Browning, the capital of the Blackfeet Nation. Every sign in town leans east.",
+        "The station on the highway is the last pump. Past here the road goes up over the pass, and there is nothing on the pass at all.");
+      if ((s.stats.tank || 0) < 30)
+        b.push("The needle is a long way down. It is twenty-three miles to the top, climbing, into the wind. You could make it on what you have, with nothing to spare.");
+      b.push("Across the lot a man on his own is trying to tarp a load of fence posts, and the wind takes the tarp every time he gets a corner down.");
+      return b;
+    },
     choices: [
       { text: "Fill it at the last pump", sub: (s) => pumpSub(s, { rate: 0.33 }, "There is no more after this. Whatever goes in here is what you will have up there."), type: "neutral", requires: (s) => pumpOpen(s), lockText: (s) => pumpClosed(s), pump: { rate: 0.33 }, next: "hl_027" },
-      { text: "Take the other end of the tarp", sub: "Nerve check — ten minutes in a seventy-mile wind. He will pay something. He has not asked.", type: "neutral", showIf: (s) => !s.flags.asked_tarp, check: { stat: "nerve", difficulty: 4 }, road: +1,
+      { text: "Take the other end of the tarp", sub: "Nerve check — ten minutes in a seventy-mile wind. He will pay something. He has not asked.", after: [
+          "In January of 1916 it was forty-four degrees here at noon one day and fifty-six below at noon the next. There is no sign about it. It is just a thing that happened one Tuesday."
+        ], type: "neutral", showIf: (s) => !s.flags.asked_tarp, check: { stat: "nerve", difficulty: 4 }, road: +1,
         success: { next: "hl_027", outcome: "tarp", deltas: { wallet: +16, gut: -1, tank: -2 }, flags: { asked_tarp: true, held_tarp: true } },
         failure: { next: "hl_027", outcome: "tarp_bad", deltas: { wallet: +5, nerve: -1, gut: -1, tank: -2 }, flags: { asked_tarp: true, held_tarp: true } } },
-      { text: "West, up", sub: "Safe — twelve miles to East Glacier, eleven more to the top.", type: "safe", next: "hl_028" }
+      { text: "West, up", sub: "Safe — twelve miles to East Glacier, eleven more to the top.", after: [
+          "The mountains behind the town are the Blackfeet's. The Backbone of the World, the name is, in translation. From here you can see why nobody felt the need for a second name."
+        ], type: "safe", next: "hl_028" }
     ],
     outcomes: {
       tarp: [
@@ -70,9 +85,24 @@
       );
       return base;
     },
+    brief: (s) => {
+      const b = [];
+      if (s.flags.held_tarp) b.push("There's a lot of people sitting up there who thought they had enough. You look at the needle. " + ((s.stats.tank || 0) >= 45 ? "It is all right. You made sure of it." : "It is what it is now."));
+      b.push("East Glacier is a summer town. Today every building on the main street has plywood over its windows, and the pumps at the one station have plastic bags tied over the handles.",
+        "The depot across the road is a log building, dark, with a notice in the door.",
+        HL_SIGN.white(['STATION CLOSED', 'TRAINS STOP AT BROWNING', 'UNTIL SPRING']));
+      if (s.flags.took_timetable)
+        b.push("The timetable has a small dagger printed beside this town's name, and at the bottom of the page, in very small type, what the dagger means.");
+      b.push("Behind the depot, at the end of a lawn four feet under, there is the lodge: enormous, and empty until June. Above the town the road goes into the trees and starts up.");
+      return b;
+    },
     choices: [
-      { text: "Walk up the lawn and look in at the trees", sub: "Engine running — costs a little fuel. Knee-deep, a hundred yards.", type: "neutral", next: "hl_070", deltas: { tank: -2 }, outcome: "lodge", flags: { saw_lodge: true } },
-      { text: "Up", sub: "Safe — eleven miles. It is not steep. It is just the top.", type: "safe", next: "hl_070" }
+      { text: "Walk up the lawn and look in at the trees", sub: "Engine running — costs a little fuel. Knee-deep, a hundred yards.", after: [
+          "The railroad built it in 1913 out of fir trees eight hundred years old, sixty of them, forty feet tall, with the bark still on, standing in rows in the lobby like a forest somebody brought indoors."
+        ], type: "neutral", next: "hl_070", deltas: { tank: -2 }, outcome: "lodge", flags: { saw_lodge: true } },
+      { text: "Up", sub: "Safe — eleven miles. It is not steep. It is just the top.", after: [
+          "The road and the railroad go up the creek together towards a gap in the wall that from here does not look like a gap."
+        ], type: "safe", next: "hl_070" }
     ],
     outcomes: {
       lodge: [
